@@ -1,0 +1,2897 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Ricaurte Verde - Gestión inadecuada de residuos sólidos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ========== ESTILOS COMPLETOS ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+            background: #f4f7f2;
+            color: #1e2f2b;
+            line-height: 1.5;
+            overflow-x: hidden;
+            scroll-padding-top: 200px;
+        }
+
+        .sticky-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: transparent;
+            width: 100%;
+        }
+
+        .header {
+            background-image: url('https://i.postimg.cc/63cN1HwB/RICAURTE.jpg');
+            background-size: cover;
+            background-position: center 30%;
+            position: relative;
+            color: white;
+            padding: 1rem 1rem;
+            text-align: center;
+            border-bottom: 4px solid #f4b942;
+            background-color: rgba(0, 0, 0, 0.35);
+            background-blend-mode: overlay;
+        }
+
+        .header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.35);
+            z-index: 1;
+        }
+
+        .header-container {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .header-left {
+            flex: 1;
+            display: flex;
+            justify-content: flex-start;
+        }
+
+        .header-left img {
+            max-height: 70px;
+            width: auto;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .header-left img:hover {
+            transform: scale(1.05);
+        }
+
+        .header-center {
+            flex: 3;
+            text-align: center;
+        }
+
+        .header-right {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .header-right img {
+            max-height: 70px;
+            width: auto;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .header-right img:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-esap {
+            position: relative;
+            display: inline-block;
+            vertical-align: middle;
+            width: 90px;
+            height: 90px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 50%;
+            backdrop-filter: blur(4px);
+            transition: transform 0.2s, background 0.2s;
+            cursor: pointer;
+            overflow: hidden;
+            padding: 8px;
+            margin-left: 15px;
+            z-index: 3;
+            flex-shrink: 0;
+        }
+        .logo-esap img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            color: #2ecc71;
+            display: inline-block;
+        }
+
+        .logo i {
+            font-size: 1.8rem;
+            margin-right: 8px;
+            color: #f4b942;
+        }
+
+        .subtitulo-amarillo {
+            color: #f4b942;
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            margin-top: 0.2rem;
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            margin-top: 0.5rem;
+            font-weight: 700;
+            background: transparent;
+            padding: 0.2rem 0.5rem;
+            border-radius: 60px;
+            letter-spacing: 1px;
+            color: #ffffff;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            white-space: nowrap;
+        }
+
+        .title-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .tagline {
+                font-size: 0.85rem;
+                white-space: normal;
+                text-align: center;
+                padding: 0.2rem 0.3rem;
+            }
+            .logo {
+                font-size: 1.4rem;
+            }
+            .logo i {
+                font-size: 1.4rem;
+            }
+            .subtitulo-amarillo {
+                font-size: 1.2rem;
+            }
+            .header-left img, .header-right img {
+                max-height: 50px;
+            }
+            .logo-esap {
+                width: 70px;
+                height: 70px;
+            }
+            body {
+                scroll-padding-top: 180px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .header-container {
+                flex-direction: column;
+            }
+            .header-left, .header-right {
+                justify-content: center;
+            }
+            .logo-esap {
+                width: 60px;
+                height: 60px;
+                margin-left: 10px;
+            }
+            .tagline {
+                white-space: normal;
+                font-size: 0.75rem;
+            }
+            .subtitulo-amarillo {
+                font-size: 1rem;
+            }
+            body {
+                scroll-padding-top: 200px;
+            }
+        }
+
+        .tabs-container {
+            max-width: 100%;
+            background: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            overflow: hidden;
+            border-top: none;
+            border-bottom: 1px solid #d0e0c8;
+        }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            background: #D0E6C5;
+            border-bottom: 1px solid #b7cfa8;
+            justify-content: center;
+        }
+
+        .tab-btn {
+            flex: 1 1 auto;
+            text-align: center;
+            padding: 0.8rem 0.2rem;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 0.75rem;
+            cursor: pointer;
+            background: #D0E6C5;
+            color: #1e4a2f;
+            transition: all 0.2s ease;
+            border: none;
+            border-bottom: 3px solid transparent;
+            min-width: 70px;
+        }
+
+        .tab-btn i {
+            margin-right: 4px;
+            font-size: 0.9rem;
+        }
+
+        .tab-btn:active {
+            background: #c0dcb2;
+            transform: scale(0.97);
+        }
+
+        .tab-btn.active {
+            background: white;
+            border-bottom: 3px solid #f4b942;
+            color: #1a4d3e;
+        }
+
+        .main-content {
+            max-width: 1300px;
+            margin: 1rem auto 0 auto;
+            background: transparent;
+            border-radius: 28px;
+            padding: 0 1rem;
+        }
+
+        .content-panel {
+            display: none;
+            padding: 1.2rem;
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            animation: fadeUp 0.3s ease;
+            margin-bottom: 2rem;
+        }
+
+        .content-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(10px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        /* Estilos para justificar todos los textos solicitados */
+        .justificado {
+            text-align: justify;
+        }
+        
+        /* Justificar textos específicos de todas las pestañas */
+        .mision-card p, .vision-card p, .objetivo-card p,
+        .resena-historica p,
+        .planteamiento p,
+        .seleccion-organizacion-fase1 p,
+        .fundamentacion-teorica p, .fundamentacion-teorica li,
+        .cierre-fase1 p,
+        .card-actores p, .card-actores li, .card-actores div p, .card-actores .info-box p, .card-actores .info-box li,
+        .diagnostico-detallado p, 
+        .diagnostico-detallado .causa-item,
+        .diagnostico-detallado h4 + p,
+        .diagnostico-detallado > div p,
+        .ref-diagnostico p,
+        .video-descripcion,
+        .analisis-alcaldia,
+        .analisis-gerente,
+        .fase5-texto p,
+        .cierre-fase4 p {
+            text-align: justify;
+        }
+
+        .resena-historica {
+            background-image: url('https://i.postimg.cc/y6QS69wK/marimba.jpg');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            position: relative;
+            border-radius: 24px;
+            margin: 1.2rem 0;
+            overflow: hidden;
+            border-left: 5px solid #f4b942;
+            padding: 1.8rem;
+            min-height: 320px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        
+        .resena-historica::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 0;
+        }
+        
+        .resena-historica > * {
+            position: relative;
+            z-index: 1;
+            color: #ffffff;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+        }
+        
+        .resena-historica p {
+            color: #fef9e6;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .titulo-resena {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #2c5a44;
+            margin: 1rem 0 0.5rem 0;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        .titulo-resena i {
+            color: #f4b942;
+            font-size: 1.5rem;
+        }
+
+        .foto-paisaje-equipo {
+            width: 100%;
+            margin: 1.5rem 0 0.5rem 0;
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        .foto-paisaje-equipo img {
+            width: 100%;
+            height: auto;
+            max-height: 350px;
+            object-fit: cover;
+            display: block;
+        }
+        .foto-paisaje-equipo .foto-credito {
+            position: absolute;
+            bottom: 10px;
+            right: 15px;
+            background: rgba(0,0,0,0.6);
+            padding: 4px 10px;
+            border-radius: 20px;
+            color: white;
+            font-size: 0.7rem;
+            z-index: 2;
+        }
+        @media (max-width: 768px) {
+            .foto-paisaje-equipo img {
+                max-height: 200px;
+            }
+        }
+
+        .equipo-podcast-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 1rem 0;
+        }
+        .equipo-columna {
+            flex: 2;
+            min-width: 250px;
+        }
+        .podcast-columna {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .galeria-autores {
+            background: #fefcf5;
+            border-radius: 32px;
+            padding: 1rem 0.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .galeria-autores h3 {
+            text-align: center;
+            margin-bottom: 1.2rem;
+            color: #3498db;
+            font-weight: 700;
+            border-left: none;
+        }
+        .autores-grid {
+            display: flex;
+            flex-wrap: nowrap;
+            justify-content: center;
+            gap: 1rem;
+            overflow-x: auto;
+            padding: 0.5rem 0.2rem;
+            scrollbar-width: thin;
+        }
+        .autor-card {
+            width: 100px;
+            text-align: center;
+            background: white;
+            border-radius: 20px;
+            padding: 0.6rem 0.3rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            flex-shrink: 0;
+        }
+        .autor-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+        }
+        .autor-foto {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 0.5rem;
+            display: block;
+            border: 3px solid #f4b942;
+            background: #eef3ea;
+            padding: 2px;
+        }
+        .autor-nombre {
+            font-size: 0.65rem;
+            font-weight: 600;
+            color: #1e2f2b;
+            line-height: 1.2;
+            margin-top: 0.2rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        @media (max-width: 768px) {
+            .autor-card {
+                width: 85px;
+            }
+            .autor-foto {
+                width: 60px;
+                height: 60px;
+            }
+            .autor-nombre {
+                font-size: 0.6rem;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .autor-card {
+                width: 75px;
+            }
+            .autor-foto {
+                width: 55px;
+                height: 55px;
+            }
+            .autor-nombre {
+                font-size: 0.55rem;
+            }
+        }
+
+        .equipo-columna {
+            margin-left: -1.5rem;
+            padding-left: 0;
+            width: calc(100% + 1.5rem);
+        }
+
+        .galeria-autores {
+            background: #fefcf5;
+            border-radius: 32px 0 0 32px;
+            padding: 1rem 0.5rem 1rem 1.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .galeria-autores h3 {
+            text-align: left;
+            padding-left: 0;
+            margin-left: 0;
+        }
+
+        .autores-grid {
+            justify-content: flex-start;
+            padding-left: 0;
+        }
+
+        .imagen-terlaque {
+            text-align: left;
+            margin-bottom: 0.5rem;
+            padding-left: 0;
+        }
+        .imagen-terlaque img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .foto-credito-terlaque {
+            font-size: 0.65rem;
+            color: #8b6b3d;
+            margin-top: 0.2rem;
+            margin-bottom: 0.8rem;
+            font-style: italic;
+            text-align: left;
+            line-height: 1.4;
+        }
+        .foto-credito-terlaque a {
+            color: #1a6e4a;
+            text-decoration: none;
+            word-break: break-all;
+        }
+        .foto-credito-terlaque a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .equipo-columna {
+                margin-left: -1rem;
+                width: calc(100% + 1rem);
+            }
+            .galeria-autores {
+                padding: 0.8rem 0.3rem 0.8rem 1rem;
+            }
+            .foto-credito-terlaque {
+                font-size: 0.55rem;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .equipo-columna {
+                margin-left: -0.8rem;
+                width: calc(100% + 0.8rem);
+            }
+            .foto-credito-terlaque {
+                font-size: 0.5rem;
+            }
+        }
+
+        .podcast-widget {
+            background: linear-gradient(135deg, #1a4d3e, #2c6e4f);
+            border-radius: 32px;
+            padding: 1.5rem;
+            color: white;
+            text-align: center;
+            height: 100%;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .podcast-widget h3 {
+            color: #f4b942;
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+        }
+        .podcast-widget p {
+            color: #fef9e6;
+            font-size: 0.9rem;
+            margin-bottom: 1.2rem;
+        }
+        .audio-player {
+            width: 100%;
+            margin: 0 auto;
+        }
+        .podcast-video {
+            width: 100%;
+            border-radius: 20px;
+            margin: 0.5rem 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        audio {
+            width: 100%;
+            border-radius: 60px;
+        }
+        .podcast-fuentes {
+            font-size: 0.65rem;
+            margin-top: 1rem;
+            color: #d4e2ca;
+            text-align: left;
+            line-height: 1.4;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding-top: 0.8rem;
+        }
+        .podcast-fuentes a {
+            color: #f4b942;
+            text-decoration: none;
+        }
+        .podcast-fuentes a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .equipo-podcast-container {
+                flex-direction: column;
+            }
+            .podcast-widget {
+                padding: 1.2rem;
+            }
+        }
+
+        .fase1-dos-columnas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 1.5rem 0;
+        }
+        .fase1-columna-izquierda {
+            flex: 2;
+            min-width: 250px;
+        }
+        .fase1-columna-derecha {
+            flex: 1;
+            min-width: 250px;
+        }
+        .card-actores {
+            background: #fefcf5;
+            border-radius: 24px;
+            padding: 1.2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border-top: 5px solid #2c6e4f;
+        }
+        .card-actores h3 {
+            margin-top: 0;
+            margin-bottom: 1rem;
+            color: #2c5a44;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .card-actores h3 i {
+            color: #f4b942;
+        }
+        .card-actores p, .card-actores ul {
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+        .card-actores ul {
+            margin-left: 1.2rem;
+        }
+        .card-actores li {
+            margin: 0.5rem 0;
+        }
+        .organigrama-texto {
+            text-align: center;
+            margin: 1rem 0 0.5rem 0;
+            font-weight: 600;
+            color: #2c5a44;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            border-top: 1px dashed #d0e0c8;
+            padding-top: 0.8rem;
+            display: inline-block;
+            width: 100%;
+        }
+        .hidden-title {
+            display: none;
+        }
+        .alcaldia-texto {
+            background: #eef3ea;
+            border-radius: 20px;
+            padding: 0.8rem 1rem;
+            margin: 1rem 0 0.5rem 0;
+            text-align: center;
+            font-weight: 600;
+            color: #1a4d3e;
+            border-left: 4px solid #f4b942;
+            font-size: 0.9rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+        .alcaldia-texto i {
+            margin-right: 6px;
+            color: #f4b942;
+        }
+        .imagen-escudo {
+            width: 100%;
+            margin: 0.8rem 0 0.5rem 0;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            background: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0.5rem;
+        }
+        .imagen-escudo img {
+            width: auto;
+            max-width: 100%;
+            max-height: 180px;
+            display: block;
+            transition: transform 0.3s ease;
+            border-radius: 16px;
+        }
+        .imagen-escudo img:hover {
+            transform: scale(1.02);
+        }
+        .imagen-oficina {
+            width: 100%;
+            margin: 0.8rem 0 0.5rem 0;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            background: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0.5rem;
+        }
+        .imagen-oficina img {
+            width: 100%;
+            max-height: 200px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+            border-radius: 12px;
+        }
+        .imagen-oficina img:hover {
+            transform: scale(1.02);
+        }
+        .imagen-entrevista {
+            width: 100%;
+            margin: 0.8rem 0 0.5rem 0;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            background: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0.5rem;
+        }
+        .imagen-entrevista img {
+            width: 100%;
+            max-height: 220px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+            border-radius: 12px;
+        }
+        .imagen-entrevista img:hover {
+            transform: scale(1.02);
+        }
+        .imagen-ecoopar {
+            width: 100%;
+            margin: 1rem 0 1rem 0;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            background: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .imagen-ecoopar img {
+            width: 100%;
+            max-height: 200px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+        .imagen-ecoopar img:hover {
+            transform: scale(1.02);
+        }
+        .imagen-recicladoras-extra {
+            width: 100%;
+            margin: 0.8rem 0 0.5rem 0;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            background: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0;
+            position: relative;
+            height: auto;
+            max-height: 380px;
+        }
+        .imagen-recicladoras-extra img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            object-position: 50% 50%;
+            transform: scale(1);
+            display: block;
+            transition: transform 0.3s ease;
+            border-radius: 12px;
+        }
+        .imagen-recicladoras-extra img:hover {
+            transform: scale(1.02);
+        }
+        .agradecimiento {
+            background: #eef3ea;
+            padding: 0.8rem;
+            border-radius: 20px;
+            margin: 1rem 0;
+            text-align: center;
+        }
+        .facebook-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #1877f2;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin-top: 6px;
+            transition: background 0.2s;
+        }
+        .facebook-link i {
+            font-size: 0.9rem;
+        }
+        .facebook-link:hover {
+            background-color: #0e5bcb;
+            text-decoration: none;
+        }
+        .alcaldia-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #2c6e4f;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin-top: 6px;
+            transition: background 0.2s;
+        }
+        .alcaldia-link i {
+            font-size: 0.9rem;
+        }
+        .alcaldia-link:hover {
+            background-color: #1e4f38;
+            text-decoration: none;
+        }
+        .recicladoras-fb-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #1877f2;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin-top: 8px;
+            transition: background 0.2s;
+        }
+        .recicladoras-fb-link i {
+            font-size: 0.9rem;
+        }
+        .recicladoras-fb-link:hover {
+            background-color: #0e5bcb;
+            text-decoration: none;
+        }
+
+        .galeria-fase1 {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        .foto-item {
+            flex: 1;
+            min-width: 200px;
+            max-width: 280px;
+            text-align: center;
+        }
+        .foto-item img {
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            background: white;
+            padding: 0.3rem;
+        }
+        .foto-credito {
+            text-align: center;
+            font-size: 0.65rem;
+            color: #8b6b3d;
+            margin-top: 0.3rem;
+            font-style: italic;
+            letter-spacing: 0.3px;
+        }
+        @media (max-width: 650px) {
+            .foto-item {
+                min-width: 150px;
+                max-width: 200px;
+            }
+        }
+
+        .mision-vision-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin: 1rem 0;
+        }
+        .mision-card, .vision-card, .objetivo-card {
+            flex: 1;
+            min-width: 250px;
+            background: white;
+            border-radius: 24px;
+            padding: 1.2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: transform 0.2s;
+        }
+        .mision-card {
+            border-top: 5px solid #2c6e4f;
+        }
+        .vision-card {
+            border-top: 5px solid #f4b942;
+        }
+        .objetivo-card {
+            border-top: 5px solid #d4a373;
+        }
+        .mision-card h4, .vision-card h4, .objetivo-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .mision-card h4 i {
+            color: #2c6e4f;
+        }
+        .vision-card h4 i {
+            color: #f4b942;
+        }
+        .objetivo-card h4 i {
+            color: #d4a373;
+        }
+        .mision-card p, .vision-card p, .objetivo-card p {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 0;
+        }
+        @media (max-width: 800px) {
+            .mision-vision-container {
+                flex-direction: column;
+            }
+        }
+
+        .ods-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            justify-content: center;
+        }
+        .ods-item {
+            background: linear-gradient(135deg, #1a4d3e, #2c6e4f);
+            color: white;
+            padding: 0.8rem 1rem;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+        .ods-item i {
+            font-size: 1rem;
+            color: #f4b942;
+        }
+        .ods-item:hover {
+            transform: translateY(-2px);
+        }
+
+        .marco-card {
+            background: #fefcf5;
+            border-radius: 20px;
+            padding: 1rem;
+            margin: 1rem 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            border-left: 5px solid #f4b942;
+        }
+        .marco-card h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+            color: #2c5a44;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .marco-card h4 i {
+            color: #f4b942;
+        }
+        .marco-card ul {
+            margin: 0.5rem 0 0 1.2rem;
+        }
+        .marco-card li {
+            margin: 0.3rem 0;
+            font-size: 0.85rem;
+        }
+
+        .info-box {
+            background: #eef3ea;
+            padding: 1rem;
+            border-radius: 20px;
+            margin: 1rem 0;
+        }
+
+        .card-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.5rem 0 1rem;
+        }
+        .card {
+            background: #fefcf5;
+            border-left: 5px solid #f4b942;
+            padding: 1rem;
+            flex: 1 1 180px;
+            border-radius: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        .card-icon {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: #2c6e4f;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #2c5a44;
+            border-left: 5px solid #f4b942;
+            padding-left: 0.8rem;
+        }
+        h2 i {
+            font-size: 1.3rem;
+            margin-right: 8px;
+            color: #f4b942;
+        }
+        h3 {
+            font-size: 1.2rem;
+            margin: 1.2rem 0 0.6rem;
+            color: #3f6b56;
+        }
+        p {
+            margin-bottom: 0.8rem;
+            font-size: 0.9rem;
+        }
+
+        .titulo-principal-inicio {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #1a4d3e;
+            text-align: center;
+            margin: 0.5rem 0 1.2rem 0;
+            line-height: 1.3;
+            background: linear-gradient(135deg, #2c6e4f, #8b6b3d);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            padding: 0 0.5rem;
+        }
+
+        footer {
+            background: #1e2f2b;
+            color: #ccc;
+            padding: 1.5rem 1rem;
+            text-align: center;
+        }
+        .footer-main-text {
+            font-size: 0.85rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+            color: #f4b942;
+            font-weight: 600;
+        }
+        .footer-credits {
+            font-size: 0.7rem;
+            line-height: 1.5;
+            border-top: 1px solid rgba(255,255,255,0.15);
+            padding-top: 1rem;
+            margin-top: 0.5rem;
+            color: #ccc;
+        }
+        .footer-credits p {
+            margin: 0.2rem 0;
+        }
+        .footer-credits strong {
+            color: #f4b942;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .titulo-principal-inicio { font-size: 1.2rem; }
+            .resena-historica {
+                padding: 1.2rem;
+                min-height: 380px;
+            }
+            .titulo-resena {
+                font-size: 1.3rem;
+            }
+            .titulo-resena i {
+                font-size: 1.2rem;
+            }
+            .imagen-recicladoras-extra {
+                max-height: 300px;
+            }
+        }
+        @media (max-width: 550px) {
+            .titulo-principal-inicio { font-size: 1rem; }
+            .tab-btn { font-size: 0.6rem; padding: 0.7rem 0.1rem; min-width: 65px; }
+            .logo { font-size: 1.3rem; }
+            .resena-historica {
+                padding: 1rem;
+                min-height: 340px;
+            }
+            .imagen-recicladoras-extra {
+                max-height: 250px;
+            }
+        }
+
+        .seleccion-organizacion-fase1, .cierre-fase1, .fundamentacion-teorica {
+            background: #fefcf5;
+            border-radius: 24px;
+            padding: 1.2rem;
+            margin: 1.5rem 0 1rem 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border-left: 5px solid #2c6e4f;
+        }
+        .seleccion-organizacion-fase1 h3, .cierre-fase1 h3, .fundamentacion-teorica h3 {
+            font-size: 1.2rem;
+            margin-top: 0;
+            margin-bottom: 0.8rem;
+            color: #2c5a44;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .seleccion-organizacion-fase1 h3 i, .cierre-fase1 h3 i, .fundamentacion-teorica h3 i {
+            color: #f4b942;
+        }
+        .seleccion-organizacion-fase1 p, .cierre-fase1 p, .fundamentacion-teorica p {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 0.8rem;
+        }
+        .seleccion-organizacion-fase1 ul, .fundamentacion-teorica ul {
+            margin-left: 1.5rem;
+            list-style-type: none;
+        }
+        .seleccion-organizacion-fase1 li, .fundamentacion-teorica li {
+            margin: 0.5rem 0;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .seleccion-organizacion-fase1 li i, .fundamentacion-teorica li i {
+            color: #2c6e4f;
+            width: 20px;
+        }
+        .fundamentacion-teorica {
+            border-left-color: #d4a373;
+        }
+        .cita-bibliografica {
+            font-size: 0.8rem;
+            color: #5a6e5e;
+            font-style: italic;
+            margin-top: 1rem;
+            padding-top: 0.5rem;
+            border-top: 1px solid #e0e8dc;
+        }
+        .referencias {
+            margin-top: 1.5rem;
+            padding-top: 0.8rem;
+            border-top: 2px solid #f4b942;
+        }
+        .referencias h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #2c5a44;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .referencias h4 i {
+            color: #f4b942;
+        }
+        .referencias ul {
+            list-style: none;
+            margin-left: 0;
+        }
+        .referencias li {
+            font-size: 0.95rem;
+            margin-bottom: 0.8rem;
+            line-height: 1.5;
+            color: #2d4a3b;
+        }
+        .referencias a {
+            color: #1a6e4a;
+            text-decoration: none;
+            word-break: break-all;
+        }
+        .referencias a:hover {
+            text-decoration: underline;
+        }
+        .fase2-dos-columnas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 1.5rem 0;
+        }
+        .fase2-columna-izquierda {
+            flex: 2;
+            min-width: 250px;
+        }
+        .fase2-columna-derecha {
+            flex: 1;
+            min-width: 280px;
+        }
+        .video-card {
+            background: #fefcf5;
+            border-radius: 24px;
+            padding: 1.2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border-top: 5px solid #f4b942;
+        }
+        .video-card h3 {
+            margin-top: 0;
+            margin-bottom: 1rem;
+            color: #2c5a44;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .video-card h3 i {
+            color: #f4b942;
+        }
+        .video-thumbnail-container {
+            position: relative;
+            cursor: pointer;
+            border-radius: 16px;
+            overflow: hidden;
+            background-color: #000;
+            margin-bottom: 0.5rem;
+        }
+        .video-thumbnail-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+        .video-thumbnail-container:hover img {
+            transform: scale(1.02);
+        }
+        .play-button-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70px;
+            height: 70px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+        .play-button-overlay i {
+            font-size: 35px;
+            color: white;
+            margin-left: 5px;
+        }
+        .video-thumbnail-container:hover .play-button-overlay {
+            background: rgba(0, 0, 0, 0.85);
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+        .video-frame-container {
+            display: none;
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        .video-frame-container iframe {
+            width: 100%;
+            height: 315px;
+            border: none;
+        }
+        .video-frame-container.active {
+            display: block;
+        }
+        .video-thumbnail-container.hide {
+            display: none;
+        }
+        .video-descripcion {
+            font-size: 0.9rem;
+            color: #5a6e5e;
+            margin-top: 0.5rem;
+            line-height: 1.5;
+        }
+        .video-descripcion a {
+            color: #1a6e4a;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        .video-descripcion a:hover {
+            text-decoration: underline;
+        }
+        @media (max-width: 768px) {
+            .video-frame-container iframe {
+                height: 220px;
+            }
+            .play-button-overlay {
+                width: 50px;
+                height: 50px;
+            }
+            .play-button-overlay i {
+                font-size: 25px;
+            }
+        }
+        .diagnostico-detallado {
+            background: #fefcf5;
+            border-radius: 24px;
+            padding: 1.2rem;
+            margin: 1.5rem 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border-left: 5px solid #2c6e4f;
+            font-size: 0.95rem;
+        }
+        .diagnostico-detallado h3 {
+            margin-top: 0;
+            margin-bottom: 0.9rem;
+            color: #2c5a44;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .diagnostico-detallado h3 i {
+            color: #f4b942;
+            font-size: 1.3rem;
+        }
+        .diagnostico-detallado h4 {
+            font-size: 1.05rem;
+            color: #1a4d3e;
+            margin: 0.9rem 0 0.6rem 0;
+            padding-left: 0.5rem;
+            border-left: 3px solid #f4b942;
+        }
+        .diagnostico-detallado p {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 0.8rem;
+        }
+        .causa-item {
+            margin: 0.6rem 0 0.6rem 0.9rem;
+            padding-left: 0.7rem;
+            border-left: 2px solid #d0e0c8;
+            font-size: 0.9rem;
+            line-height: 1.45;
+        }
+        .ref-diagnostico {
+            margin-top: 0.9rem;
+            padding-top: 0.7rem;
+            border-top: 1px solid #e0e8dc;
+            font-size: 0.7rem;
+            color: #5a6e5e;
+        }
+        .ref-diagnostico strong {
+            font-size: 0.75rem;
+        }
+        .ref-diagnostico a {
+            color: #1a6e4a;
+            text-decoration: none;
+            font-size: 0.7rem;
+        }
+        .ref-diagnostico a:hover {
+            text-decoration: underline;
+        }
+        .imagen-formulario {
+            width: 100%;
+            margin: 1rem 0 0.5rem 0;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            background: white;
+        }
+        .imagen-formulario img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+        .imagen-formulario img:hover {
+            transform: scale(1.02);
+        }
+        .imagen-mala-disposicion {
+            width: 100%;
+            margin: 1rem 0 0.5rem 0;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            background: white;
+            text-align: center;
+        }
+        .imagen-mala-disposicion img {
+            width: 70%;
+            max-width: 70%;
+            height: auto;
+            display: inline-block;
+            transition: transform 0.3s ease;
+            border-radius: 12px;
+        }
+        .imagen-mala-disposicion img:hover {
+            transform: scale(1.02);
+        }
+        .imagen-tramites {
+            width: 100%;
+            margin: 1rem 0 0.5rem 0;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            background: white;
+        }
+        .imagen-tramites img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+        .imagen-tramites img:hover {
+            transform: scale(1.02);
+        }
+        .formulario-link {
+            display: inline-block;
+            background-color: #2c6e4f;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-top: 8px;
+            transition: background 0.2s;
+            text-align: center;
+        }
+        .formulario-link:hover {
+            background-color: #1e4f38;
+            text-decoration: none;
+        }
+        .analisis-link {
+            display: inline-block;
+            background-color: #f4b942;
+            color: #1e2f2b;
+            padding: 8px 16px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 8px;
+            transition: background 0.2s;
+            text-align: center;
+        }
+        .analisis-link:hover {
+            background-color: #e0a832;
+            text-decoration: none;
+        }
+        .tramites-link {
+            display: inline-block;
+            background-color: #1a6e4a;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-top: 8px;
+            transition: background 0.2s;
+            text-align: center;
+        }
+        .tramites-link:hover {
+            background-color: #0e5a3a;
+            text-decoration: none;
+        }
+        .analisis-texto {
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+        .titulo-encuesta {
+            text-align: center;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #2c5a44;
+            margin: 0.5rem 0;
+            background: #eef3ea;
+            padding: 0.5rem;
+            border-radius: 20px;
+        }
+        .reproductor-audio-container {
+            width: 100%;
+            margin: 1rem 0;
+            background: #fefcf5;
+            border-radius: 24px;
+            padding: 1rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+        .reproductor-audio-container audio {
+            width: 100%;
+            border-radius: 12px;
+            margin: 0 auto;
+            display: block;
+        }
+        .reproductor-audio-container h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.6rem;
+        }
+        .audio-message-section {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        @media (max-width: 768px) {
+            .diagnostico-detallado h3 {
+                font-size: 1.15rem;
+            }
+            .diagnostico-detallado h4 {
+                font-size: 0.95rem;
+            }
+            .diagnostico-detallado p {
+                font-size: 0.85rem;
+            }
+            .causa-item {
+                font-size: 0.8rem;
+            }
+            .ref-diagnostico {
+                font-size: 0.65rem;
+            }
+            .ref-diagnostico a {
+                font-size: 0.65rem;
+            }
+            .video-card h3 {
+                font-size: 1rem;
+            }
+            .video-descripcion {
+                font-size: 0.8rem;
+            }
+            .video-descripcion a {
+                font-size: 0.8rem;
+            }
+            .reproductor-audio-container h3 {
+                font-size: 1rem;
+            }
+        }
+        .analisis-gerente {
+            background-color: #eef3ea;
+            padding: 0.8rem;
+            border-radius: 16px;
+            margin-top: 0.5rem;
+            margin-bottom: 0.8rem;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: #1e2f2b;
+            border-left: 4px solid #f4b942;
+        }
+        .analisis-alcaldia {
+            background-color: #eef3ea;
+            padding: 0.8rem;
+            border-radius: 16px;
+            margin-top: 0.8rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: #1e2f2b;
+            border-left: 4px solid #f4b942;
+        }
+        .titulo-oficios {
+            background: #e8f0e4;
+            padding: 0.8rem;
+            border-radius: 20px;
+            margin: 1rem 0 0.8rem 0;
+            text-align: center;
+            font-weight: 700;
+            font-size: 0.75rem;
+            color: #2c5a44;
+            border-left: 4px solid #f4b942;
+            border-right: 4px solid #f4b942;
+            line-height: 1.5;
+        }
+        .titulo-oficios i {
+            color: #f4b942;
+            margin-right: 6px;
+            font-size: 0.75rem;
+        }
+        @media (max-width: 768px) {
+            .titulo-oficios {
+                font-size: 0.7rem;
+                padding: 0.7rem;
+            }
+            .titulo-oficios i {
+                font-size: 0.7rem;
+            }
+        }
+        @media (max-width: 550px) {
+            .titulo-oficios {
+                font-size: 0.65rem;
+            }
+            .titulo-oficios i {
+                font-size: 0.65rem;
+            }
+        }
+        .analisis-link-3 {
+            display: inline-block;
+            background-color: #1a6e4a;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-size: 0.7rem;
+            font-weight: 500;
+            margin-top: 8px;
+            transition: background 0.2s;
+            text-align: center;
+        }
+        .analisis-link-3 i {
+            color: white;
+        }
+        .analisis-link-3:hover {
+            background-color: #0e5a3a;
+            text-decoration: none;
+            color: white;
+        }
+        .ensayos-container {
+            background: #fefcf5;
+            border-radius: 24px;
+            padding: 1.2rem;
+            margin-top: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border-top: 5px solid #2c6e4f;
+        }
+        .ensayos-container h3 {
+            margin-top: 0;
+            margin-bottom: 1rem;
+            color: #2c5a44;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .ensayos-container h3 i {
+            color: #f4b942;
+        }
+        .ensayos-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .ensayos-list li {
+            margin: 0.8rem 0;
+            border-bottom: 1px solid #e0e8dc;
+            padding-bottom: 0.5rem;
+        }
+        .ensayos-list li:last-child {
+            border-bottom: none;
+        }
+        .ensayos-list a {
+            text-decoration: none;
+            color: #1a6e4a;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s ease;
+        }
+        .ensayos-list a i {
+            color: #f4b942;
+            font-size: 0.9rem;
+            width: 20px;
+        }
+        .ensayos-list a:hover {
+            color: #0e5a3a;
+            text-decoration: underline;
+        }
+        @media (max-width: 768px) {
+            .ensayos-list a {
+                font-size: 0.75rem;
+            }
+        }
+        .imagen-mala-disposicion .foto-credito {
+            font-size: 0.78rem;
+            line-height: 1.5;
+        }
+        @media (max-width: 768px) {
+            .imagen-mala-disposicion .foto-credito {
+                font-size: 0.72rem;
+            }
+        }
+        @media (max-width: 550px) {
+            .imagen-mala-disposicion .foto-credito {
+                font-size: 0.65rem;
+            }
+        }
+        .tramites-intervencion-container {
+            background: #fefcf5;
+            border-radius: 24px;
+            padding: 1.2rem;
+            margin-top: 1rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border-top: 5px solid #1a6e4a;
+        }
+        .tramites-intervencion-container h3 {
+            margin-top: 0;
+            margin-bottom: 1rem;
+            color: #1a4d3e;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .tramites-intervencion-container h3 i {
+            color: #f4b942;
+        }
+        .tramites-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .tramites-list li {
+            margin: 0.8rem 0;
+            border-bottom: 1px solid #e0e8dc;
+            padding-bottom: 0.5rem;
+        }
+        .tramites-list li:last-child {
+            border-bottom: none;
+        }
+        .tramites-list a {
+            text-decoration: none;
+            color: #1a6e4a;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s ease;
+        }
+        .tramites-list a i {
+            color: #f4b942;
+            font-size: 0.9rem;
+            width: 20px;
+        }
+        .tramites-list a:hover {
+            color: #0e5a3a;
+            text-decoration: underline;
+        }
+        @media (max-width: 768px) {
+            .tramites-list a {
+                font-size: 0.75rem;
+            }
+        }
+        .imagen-aviso-ampliada {
+            margin: 0 auto;
+            max-width: 100%;
+            display: inline-block;
+        }
+        .imagen-aviso-ampliada img {
+            width: 95%;
+            height: auto;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            display: block;
+            margin: 0 auto;
+            transition: transform 0.3s ease;
+        }
+        .imagen-aviso-ampliada img:hover {
+            transform: scale(1.02);
+        }
+        .imagen-aviso-ampliada .foto-credito {
+            margin-top: 0.8rem;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #5a6e5e;
+        }
+        .aviso-mejorado-container {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 1rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            margin: 1.5rem 0;
+            text-align: center;
+        }
+        .imagen-fase4 {
+            text-align: center;
+            margin: 1rem 0;
+            padding: 0;
+        }
+        .imagen-fase4 img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 24px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease;
+            border: 1px solid #d4e2ca;
+        }
+        .imagen-fase4 img:hover {
+            transform: scale(1.02);
+        }
+        .imagen-fase4 .pie-imagen {
+            font-size: 0.75rem;
+            color: #5a6e5e;
+            margin-top: 0.5rem;
+            text-align: center;
+        }
+        .fuente-resena {
+            font-size: 0.7rem;
+            color: #dddddd;
+            text-align: right;
+            margin-top: 1rem;
+            font-style: italic;
+            text-shadow: none;
+        }
+        .fuente-resena a {
+            color: #f4b942;
+            text-decoration: none;
+        }
+        .fuente-resena a:hover {
+            text-decoration: underline;
+        }
+        .cierre-fase4 {
+            background: #fefcf5;
+            border-radius: 24px;
+            padding: 1.2rem;
+            margin: 1.5rem 0 1rem 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border-left: 5px solid #f4b942;
+        }
+        .cierre-fase4 h3 {
+            font-size: 1.2rem;
+            margin-top: 0;
+            margin-bottom: 0.8rem;
+            color: #2c5a44;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .cierre-fase4 h3 i {
+            color: #f4b942;
+        }
+        .cierre-fase4 p {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 0.8rem;
+            text-align: justify;
+        }
+        .fase5-texto p {
+            text-align: justify;
+            margin-bottom: 0.8rem;
+        }
+        /* Asegurar justificación en todos los párrafos de las tarjetas */
+        .card-actores .justificado,
+        .diagnostico-detallado .justificado {
+            text-align: justify;
+        }
+    </style>
+</head>
+<body>
+
+<div class="sticky-header">
+    <header class="header">
+        <div class="header-container">
+            <div class="header-left">
+                <img src="https://i.postimg.cc/L6zGyCTM/anturio.jpg" alt="Anturio - Flora de Ricaurte">
+            </div>
+            <div class="header-center">
+                <div class="title-wrapper">
+                    <div class="logo"><i class="fas fa-trash-alt"></i> Ricaurte Verde</div>
+                    <div class="logo-esap">
+                        <img src="https://i.postimg.cc/4npbsSmh/Escuela-Superior-de-Administracion-Publica-logo.jpg" alt="Escuela Superior de Administración Pública">
+                    </div>
+                </div>
+                <div class="subtitulo-amarillo">Por el Derecho Humano a un Ambiente Sano</div>
+                <div class="tagline">Escuela de Administración Pública Territorial CETAP: Ricaurte - Nariño.</div>
+            </div>
+            <div class="header-right">
+                <img src="https://i.postimg.cc/sgbSvckB/heliconea.jpg" alt="Heliconea - Flora de Ricaurte">
+            </div>
+        </div>
+    </header>
+
+    <div class="tabs-container">
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="tabIdentificacion"><i class="fas fa-home"></i> Inicio</button>
+            <button class="tab-btn" data-tab="tabFase1"><i class="fas fa-search"></i> Fase 1. Identificación del Problema</button>
+            <button class="tab-btn" data-tab="tabFase2"><i class="fas fa-clipboard-list"></i> Fase 2. Diagnóstico</button>
+            <button class="tab-btn" data-tab="tabFase3"><i class="fas fa-drafting-compass"></i> Fase 3 Diseño de Intervención</button>
+            <button class="tab-btn" data-tab="tabFase4"><i class="fas fa-tools"></i> Fase 4 Implementación</button>
+            <button class="tab-btn" data-tab="tabFase5"><i class="fas fa-bullhorn"></i> Fase 5 Comunicación</button>
+            <button class="tab-btn" data-tab="tab3"><i class="fas fa-gavel"></i> Normatividad</button>
+        </div>
+    </div>
+</div>
+
+<div class="main-content">
+    <!-- Pestaña INICIO -->
+    <div id="tabIdentificacion" class="content-panel active">
+        <div class="titulo-principal-inicio">Educación ambiental y gestión adecuada de residuos sólidos como estrategia para la protección del derecho a un ambiente sano en el casco urbano del Municipio de Ricaurte</div>
+        
+        <div class="mision-vision-container">
+            <div class="mision-card"><h4><i class="fas fa-bullseye"></i> Misión</h4><p>Contribuir al fortalecimiento de la educación ambiental en el casco urbano del Municipio de Ricaurte mediante el proceso de capacitación comunitaria, orientada a la adecuada gestión de residuos sólidos y la protección del derecho a un ambiente sano, promoviendo la participación ciudadana y la corresponsabilidad social</p></div>
+            <div class="vision-card"><h4><i class="fas fa-eye"></i> Visión</h4><p>Ser un equipo comprometido con la promoción de los derechos humanos y la sostenibilidad ambiental, reconocido por generar procesos de formación comunitaria que contribuyan a mejorar las prácticas ambientales y la calidad de vida en el casco urbano del Municipio de Ricaurte.</p></div>
+            <div class="objetivo-card"><h4><i class="fas fa-flag-checkered"></i> Objetivo general</h4><p>Fortalecer los conocimientos y prácticas de la comunidad del casco urbano del Municipio de Ricaurte en relación con la gestión adecuada de residuos sólidos, mediante un proceso de capacitación en educación ambiental y derechos humanos, que contribuya a la protección del ambiente y la mejora de la calidad de vida.</p></div>
+        </div>
+
+        <div class="titulo-resena">
+            <i class="fas fa-book-open"></i> Reseña histórica
+        </div>
+
+        <div class="resena-historica">
+            <p>Cuando llegaron los españoles a esta zona, la encontraron poblada por indios Cuaiqueres, quienes pertenecían a los grupos Telembies, Iscuandes y barbacoas. La creación del municipio se efectuó mediante Ordenanza No. 21 del 4 de agosto de 1890 expedida por el Estado soberano del Cauca, con el nombre de Ricaurte en honor al prócer de la independencia Don Antonio Ricaurte. En 1904 con la creación del departamento de Nariño, pasó a formar parte de este.</p>
+            <p>Históricamente el actual territorio del Municipio de Ricaurte, desde la época prehispánica ha estado habitado por las comunidades indígenas Awa, asentadas en el pie de monte de la cordillera sobre los suelos de las cuencas de los ríos San Juan y Güiza que forman parte de la cuenca del Pacífico.</p>
+            <p>Con la construcción de la nueva carretera Pasto – Tumaco, tradicionalmente la población mestiza que se encuentra localizada a lo largo de la carretera, ha conformado pequeños hospedajes y restaurantes para los viajeros, actividad que aún se conserva como prestación de servicios en la cabecera del Municipio.</p>
+            <p>En el territorio municipal se encuentra localizada una de las principales reservas naturales del departamento y el país denominada La Planada, la cual alberga bosques de niebla con características bióticas especiales, por lo cual se la ha considerado como un gran potencial ecoturístico en la región.</p>
+            <p>Sus fiestas por tradición son los carnavales de negros y blancos 4, 5 y 6 de enero y las fiestas de San Pablo 27, 28 y 29 de junio, Ricaurte Nariño es reconocida nacionalmente por sus ríos, quebradas y la marimba.</p>
+            <div class="fuente-resena">Fuente: <a href="https://www.colombiaturismoweb.com/DEPARTAMENTOS/NARINO/MUNICIPIOS/RICAURTE/RICAURTE.htm" target="_blank" rel="noopener noreferrer">https://www.colombiaturismoweb.com/DEPARTAMENTOS/NARINO/MUNICIPIOS/RICAURTE/RICAURTE.htm</a></div>
+        </div>
+
+        <div class="foto-paisaje-equipo">
+            <img src="https://i.postimg.cc/6QYhv30y/Whats-App-Image-2026-04-15-at-3-10-42-PM.jpg" alt="Paisaje de Ricaurte">
+            <div class="foto-credito">Fuente: Equipo de Trabajo del Curso de Profundización Temática III - Derechos Humanos (13 de febrero de 2026).</div>
+        </div>
+
+        <div class="equipo-podcast-container">
+            <div class="equipo-columna">
+                <div class="galeria-autores">
+                    <div class="imagen-terlaque">
+                        <img src="https://i.postimg.cc/Ls4myDVn/Terlaque.png" alt="Terlaque - Símbolo ambiental">
+                        <div class="foto-credito-terlaque">
+                            Fuente: Facebook: Ricaurte Nariño (24 de mayo de 2026). <a href="https://www.facebook.com/photo/?fbid=10220762999905239&set=a.10220762998585206" target="_blank" rel="noopener noreferrer">https://www.facebook.com/photo/?fbid=10220762999905239&set=a.10220762998585206</a> Terlaque de Nariño, Nombre científico: Andigena laminirostris, Familia: Ramphastidae, ilustración mejorada con geminis IA
+                        </div>
+                    </div>
+                    <h3><i class="fas fa-users"></i> Equipo de trabajo</h3>
+                    <div class="autores-grid">
+                        <div class="autor-card"><img class="autor-foto" src="https://drive.google.com/thumbnail?id=1qyuFNIGsS0qbqzZGVpnw9VRxP8bBkXnv&sz=w200" alt="Karol Marlleny Moran Arteaga" loading="lazy"><div class="autor-nombre">Karol Marlleny Moran Arteaga</div></div>
+                        <div class="autor-card"><img class="autor-foto" src="https://drive.google.com/thumbnail?id=1tiAQKi5KEKM3CvRzH-4uZLCQLCE_97v8&sz=w200" alt="Mauricio Antonio Luna Garcia" loading="lazy"><div class="autor-nombre">Mauricio Antonio Luna Garcia</div></div>
+                        <div class="autor-card"><img class="autor-foto" src="https://drive.google.com/thumbnail?id=1Yhq97w9ZkEduTOor6bcFNc6qsmkapy1f&sz=w200" alt="Kelyn Vanessa Ordoñez Caratar" loading="lazy"><div class="autor-nombre">Kelyn Vanessa Ordoñez Caratar</div></div>
+                        <div class="autor-card"><img class="autor-foto" src="https://drive.google.com/thumbnail?id=1OMmgC-Lv55faq5tCdfMKymzSnIUez1kh&sz=w200" alt="Tania Camila Ordoñez Caratar" loading="lazy"><div class="autor-nombre">Tania Camila Ordoñez Caratar</div></div>
+                        <div class="autor-card">
+                            <img class="autor-foto" src="https://i.postimg.cc/qMmgSp9s/monica-bastidas.jpg" alt="Mónica Yamile Bastidas Melo" loading="lazy">
+                            <div class="autor-nombre">Mónica Yamile Bastidas Melo</div>
+                        </div>
+                        <div class="autor-card"><img class="autor-foto" src="https://drive.google.com/thumbnail?id=13I5DrjfMPSKIf2MM8SS8_VlFlM3YLUiW&sz=w200" alt="Marisol Alejandra Cerón Caratar" loading="lazy"><div class="autor-nombre">Marisol Alejandra Cerón Caratar</div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="podcast-columna">
+                <div class="podcast-widget">
+                    <h3><i class="fas fa-microphone-alt"></i> Podcast Ricaurte Verde</h3>
+                    <p>Tendiendo puentes de cooperación territorial para la protección del derecho a un ambiente sano en el casco urbano del Municipio de Ricaurte Nariño</p>
+                    <div class="video-card" style="margin-top: 0; padding: 0; background: transparent; box-shadow: none; border-top: none;">
+                        <div id="videoPodcast-container">
+                            <div id="videoPodcast-thumbnail" class="video-thumbnail-container" onclick="loadVideo('videoPodcast', '1SgSdlSr8FFL9WVrVnJFL9kf0lOOt88Y9')">
+                                <img src="https://i.postimg.cc/7LtG4rFN/IMG-20250715-165328.jpg" alt="Thumbnail Podcast - Gestión de residuos sólidos">
+                                <div class="play-button-overlay">
+                                    <i class="fas fa-play"></i>
+                                </div>
+                            </div>
+                            <div id="videoPodcast-frame" class="video-frame-container">
+                                <iframe src="https://drive.google.com/file/d/1SgSdlSr8FFL9WVrVnJFL9kf0lOOt88Y9/preview" allow="autoplay" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="podcast-fuentes">
+                        Fuente 1: Equipo de Trabajo del Curso de Profundización Temática III - Derechos Humanos (13 de febrero de 2026).<br>
+                        Fuente 2: Institución Educativa Ricaurte.<br>
+                        Fuente 3: Mauricio Blanco López.<br>
+                        Fuente 4: Mujeres Recicladoras por la paz Ricaurte, Facebook: <a href="https://www.facebook.com/recicladoras.ricaurte/photos" target="_blank" rel="noopener noreferrer">https://www.facebook.com/recicladoras.ricaurte/photos</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pestaña FASE 1 - IDENTIFICACIÓN DEL PROBLEMA (textos justificados) -->
+    <div id="tabFase1" class="content-panel">
+        <div class="fase1-dos-columnas">
+            <div class="fase1-columna-izquierda">
+                <h2><i class="fas fa-search"></i> Fase 1. Identificación del Problema</h2>
+                <div class="planteamiento">
+                    <p><strong>Planteamiento del problema</strong></p>
+                    <p>En el casco urbano del municipio de Ricaurte, Nariño, se evidencia una problemática persistente relacionada con la vulneración del derecho fundamental a un ambiente sano, consagrado en el artículo 79 de la Constitución Política de Colombia. Esta situación se encuentra directamente asociada a la inadecuada gestión de los residuos sólidos y su impacto negativo sobre las fuentes hídricas urbanas, las cuales constituyen un recurso esencial para la vida, la salud y el bienestar de la población.</p>
+                    <div class="info-box"><i class="fas fa-chart-line"></i> <strong>Datos DANE 2024:</strong> Ricaurte cuenta con aproximadamente <strong>22.530 habitantes</strong> (49,2% mujeres, 50,8% hombres).</div>
+                    <p>En este contexto, la empresa de aseo <strong>ECOOPAR</strong>, encargada de la recolección de residuos sólidos en el municipio, enfrenta limitaciones en la gestión integral de los mismos, especialmente en lo relacionado con la separación en la fuente y el aprovechamiento de materiales reciclables. Esta situación se agrava por la baja cultura ciudadana en torno al reciclaje, evidenciada en que gran parte de la población del casco urbano no realiza una adecuada clasificación de los residuos en sus hogares.</p>
+                    <p>A su vez, la <strong>Asociación de Mujeres Recicla Ricaurte por la Paz</strong>, conformada por <strong>20 mujeres</strong>, desempeña un papel fundamental en el aprovechamiento de residuos como vidrio, cartón, plástico y latas. No obstante, esta organización manifiesta no contar con el apoyo suficiente por parte de la administración municipal, lo que limita su capacidad operativa y de impacto. Además, señalan que las pocas viviendas que colaboran con la separación de residuos lo hacen de manera inadecuada, dificultando los procesos de reciclaje y reduciendo la eficiencia de su labor.</p>
+                    <p>La falta de articulación entre la empresa de aseo ECOOPAR, la administración municipal y la asociación de recicladoras, sumada a la ausencia de estrategias efectivas de educación ambiental dirigidas a la comunidad urbana, ha generado un manejo ineficiente de los residuos sólidos. Como consecuencia, se incrementa la contaminación de fuentes hídricas urbanas debido a la disposición inadecuada de desechos, lo que repercute en la calidad del agua, la salud pública y el equilibrio ambiental del territorio.</p>
+                    <p>En este sentido, la problemática no solo refleja una falla en la prestación del servicio público de aseo, sino también una debilidad institucional en la implementación de políticas de gestión ambiental y participación comunitaria. Asimismo, evidencia una vulneración de derechos colectivos, especialmente el derecho a un ambiente sano, y pone en riesgo condiciones básicas de vida digna para los habitantes del casco urbano de Ricaurte.</p>
+                    <div class="cita"><i class="fas fa-book-open"></i> Fuente: Telencuestas - Población de Ricaurte 2024 | DANE • Oficina ECOOPAR – Gerente Duvan Oliva (13 de abril de 2026) • Asociación de Mujeres Recicla Ricaurte por la Paz</div>
+                </div>
+                
+                <div class="galeria-fase1">
+                    <div class="foto-item"><img src="https://lh3.googleusercontent.com/d/1PCk9cHNXQk9sIEA_HxCc4SXSRJVi5oHg" alt="Ecopar"><div class="foto-credito">Fuente: Equipo de Trabajo del Curso de Profundización Temática III - Derechos Humanos.</div></div>
+                    <div class="foto-item"><img src="https://lh3.googleusercontent.com/d/1xuiTF2xzJxU9l24FYwzMnJqt7tPBi1ax" alt="Diagnóstico"><div class="foto-credito">Fuente: Equipo de Trabajo del Curso de Profundización Temática III - Derechos Humanos.</div></div>
+                    <div class="foto-item"><img src="https://lh3.googleusercontent.com/d/1qUlQi8TZqC1lV-RHfnxlXDUv5I8X1_WI" alt="Campo"><div class="foto-credito">Fuente: Equipo de Trabajo del Curso de Profundización Temática III - Derechos Humanos.</div></div>
+                </div>
+
+                <div class="seleccion-organizacion-fase1">
+                    <h3><i class="fas fa-hand-holding-heart"></i> Selección de la organización / comunidad</h3>
+                    <p>Para el desarrollo del presente proyecto se selecciona la <strong>Asociación de Mujeres Recicla Ricaurte por la Paz</strong>, organización comunitaria que desempeña un papel fundamental en la gestión de residuos sólidos en el municipio de Ricaurte. Esta asociación es relevante para la intervención debido a que:</p>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Trabaja directamente con residuos sólidos.</li>
+                        <li><i class="fas fa-check-circle"></i> Está estrechamente vinculada a la problemática identificada.</li>
+                        <li><i class="fas fa-check-circle"></i> Representa una población en condición de vulnerabilidad (mujeres recicladoras).</li>
+                        <li><i class="fas fa-check-circle"></i> Genera impacto ambiental y social en el Municipio de Ricaurte.</li>
+                    </ul>
+                </div>
+
+                <div class="fundamentacion-teorica">
+                    <h3><i class="fas fa-book"></i> Fundamentación teórica y normativa</h3>
+                    <p>El derecho a un ambiente sano constituye un eje fundamental dentro del marco de los derechos humanos, especialmente en su dimensión colectiva. A nivel internacional, la Organización de las Naciones Unidas ha reconocido que el "acceso a un medio ambiente limpio y saludable es un derecho humano universal" (ONU, 2022). En este sentido, la degradación ambiental derivada de prácticas inadecuadas en la gestión de residuos sólidos representa una afectación directa a la dignidad humana y al bienestar de las comunidades.</p>
+                    <p>En el contexto colombiano, la Constitución Política de 1991 establece un marco robusto de protección ambiental. El artículo 79 consagra que: "Todas las personas tienen derecho a gozar de un ambiente sano" (Constitución Política de Colombia, 1991), y que es deber del Estado proteger la diversidad e integridad del ambiente. De igual manera, el artículo 80 dispone que "El Estado planificará el manejo y aprovechamiento de los recursos naturales" (Constitución Política de Colombia, 1991), para garantizar su desarrollo sostenible, conservación y restauración. Estos artículos evidencian que la protección ambiental no solo es un derecho, sino también una obligación institucional y social. </p>
+                    <p>Adicionalmente, el artículo 49 de la Constitución establece el derecho a la salud, el cual se ve directamente afectado por las condiciones ambientales (Constitución Política de Colombia, 1991). La contaminación de fuentes hídricas, producto del manejo inadecuado de residuos sólidos, incrementa los riesgos sanitarios y afecta la calidad de vida de la población. Asimismo, el artículo 95, en su numeral 8, señala que es deber de toda persona "Proteger los recursos culturales y naturales del país y velar por la conservación de un ambiente sano" (Constitución Política de Colombia, 1991), lo que refuerza la idea de corresponsabilidad entre el Estado y la ciudadanía.</p>
+                    <p>Desde una perspectiva teórica, el enfoque del desarrollo sostenible, propuesto en el Informe Brundtland (1987), plantea la necesidad de satisfacer las necesidades del presente sin comprometer las de las futuras generaciones (CEPAL, 2026). Este enfoque integra dimensiones ambientales, sociales y económicas, y resulta clave para comprender la problemática del Municipio de Ricaurte, donde la inadecuada gestión de residuos sólidos evidencia un desequilibrio en la relación entre comunidad, ambiente e institucionalidad. </p>
+                    <p>En este marco, la gestión integral de residuos sólidos se configura como una estrategia fundamental para la protección del ambiente. De acuerdo con el Plan de gestión integral de residuos del Ministerio de Ambiente y Desarrollo Sostenible, esta gestión incluye procesos de reducción, reutilización, reciclaje, recolección y disposición final adecuada de los residuos, así como la participación activa de la comunidad (Ministerio de Ambiente y Desarrollo Sostenible, 2024). La ausencia de prácticas como la separación en la fuente y el bajo nivel de cultura ambiental limitan la efectividad de estos proceso y contribuyen a la contaminación del entorno. </p>
+                    <p>Por su parte, la educación ambiental se reconoce como una herramienta esencial para transformar comportamientos y fortalecer la conciencia ciudadana. Según la UNESCO, la Educación para el Desarrollo Sostenible (EDS) promueve valores, actitudes y habilidades orientadas a la protección del entorno y al desarrollo sostenible (UNESCO, 2026). En territorios como Ricaurte, donde persisten prácticas inadecuadas en el manejo de residuos, la EDS se convierte en un mecanismo clave de intervención social.</p>
+                    <p>Finalmente, la participación ciudadana y la articulación institucional son elementos determinantes para la gestión ambiental efectiva. La Comisión Económica para América Latina y el Caribe ha señalado que la sostenibilidad ambiental requiere la interacción entre Estado, comunidad y organizaciones sociales (CEPAL, 2026). En este sentido, la débil articulación entre actores como la empresa de aseo ECOOPAR, la administración municipal y la Asociación de Mujeres Recicla Ricaurte por la Paz limita la implementación de soluciones integrales y sostenibles frente a la problemática identificada.</p>
+                </div>
+                
+                <div class="cierre-fase1">
+                    <h3><i class="fas fa-flag-checkered"></i> Cierre de la fase 1</h3>
+                    <p>A partir del desarrollo de los apartados anteriores, se da por cumplida la fase 1 de identificación del problema, en la cual se logra reconocer una problemática real en el territorio del Municipio de Ricaurte, asociada a la vulneración del derecho a un ambiente sano. Así como identificar los actores involucrados y la comunidad objeto de intervención.</p>
+                    <p>Este proceso permite establecer las bases conceptuales y territoriales necesarias para el desarrollo del proyecto, incluyendo la caracterización de la organización seleccionada, el análisis del contexto y la definición del objeto de intervención. En este sentido, la fase constituye un insumo fundamental para la continuidad del proyecto, ya que orienta la toma de decisiones en las siguientes etapas.</p>
+                    <p>Posteriormente, se dará paso a la fase de diagnóstico, en la cual se realiza la recolección de información a través de instrumentos como entrevistas y otras técnicas, con el fin de profundizar en la comprensión de la problemática y fortalecer el diseño de la intervención.</p>
+                </div>
+
+                <div class="referencias">
+                    <h4><i class="fas fa-quote-right"></i> Referencias</h4>
+                    <ul>
+                        <li>Naciones Unidas (2022). <em>El acceso a un medio ambiente limpio y saludable es un derecho humano universal</em>. Noticias ONU. <a href="https://news.un.org/es/story/2022/07/1512242" target="_blank" rel="noopener noreferrer">https://news.un.org/es/story/2022/07/1512242</a></li>
+                        <li>Constitución Política de Colombia [Const]. Art. 79. 7 de julio de 1991 (Colombia). <a href="https://www.constitucioncolombia.com/titulo-2/capitulo-3/articulo-79" target="_blank" rel="noopener noreferrer">https://www.constitucioncolombia.com/titulo-2/capitulo-3/articulo-79</a></li>
+                        <li>Constitución Política de Colombia [Const]. Art. 80. 7 de julio de 1991 (Colombia). <a href="https://www.constitucioncolombia.com/titulo-2/capitulo-3/articulo-80" target="_blank" rel="noopener noreferrer">https://www.constitucioncolombia.com/titulo-2/capitulo-3/articulo-80</a></li>
+                        <li>Constitución Política de Colombia [Const]. Art. 49. 7 de julio de 1991 (Colombia). <a href="https://www.constitucioncolombia.com/titulo-2/capitulo-2/articulo-49" target="_blank" rel="noopener noreferrer">https://www.constitucioncolombia.com/titulo-2/capitulo-2/articulo-49</a></li>
+                        <li>Constitución Política de Colombia [Const]. Art. 95. 7 de julio de 1991 (Colombia). <a href="https://www.constitucioncolombia.com/titulo-2/capitulo-5/articulo-95" target="_blank" rel="noopener noreferrer">https://www.constitucioncolombia.com/titulo-2/capitulo-5/articulo-95</a></li>
+                        <li>CEPAL (2026, 21 de abril). <em>Acerca de desarrollo sostenible</em>. <a href="https://www.cepal.org/es/temas/desarrollo-sostenible/acerca-desarrollo-sostenible" target="_blank" rel="noopener noreferrer">https://www.cepal.org/es/temas/desarrollo-sostenible/acerca-desarrollo-sostenible</a></li>
+                        <li>Ministerio de Ambiente y Desarrollo Sostenible (2024). <em>Plan de gestión integral de residuos</em>. <a href="https://somosig.minambiente.gov.co/files/mod_documentos/documentos/M-E-SIG-03/versiones/M-E-SIG-03_V8_copia_controlada.pdf" target="_blank" rel="noopener noreferrer">https://somosig.minambiente.gov.co/files/mod_documentos/documentos/M-E-SIG-03/versiones/M-E-SIG-03_V8_copia_controlada.pdf</a></li>
+                        <li>UNESCO (2026, 21 de abril). <em>Educación para el Desarrollo Sostenible</em>. <a href="https://www.unesco.org/es/sustainable-development/education" target="_blank" rel="noopener noreferrer">https://www.unesco.org/es/sustainable-development/education</a></li>
+                        <li>CEPAL (2026, 21 de abril). <em>Trabajando por un futuro productivo, inclusivo y sostenible</em>. <a href="https://www.cepal.org/" target="_blank" rel="noopener noreferrer">https://www.cepal.org/</a></li>
+                    </ul>
+                </div>
+                <div class="cita-bibliografica"><i class="fas fa-quote-left"></i> CEPAL (2026). Desarrollo sostenible y gestión ambiental en América Latina. Naciones Unidas. • Constitución Política de Colombia (1991). • Ministerio de Ambiente y Desarrollo Sostenible (2024). Plan de gestión integral de residuos sólidos. • ONU (2022). Resolución 48/13 del Consejo de Derechos Humanos. • UNESCO (2026). Educación para el Desarrollo Sostenible: hoja de ruta.</div>
+            </div>
+
+            <div class="fase1-columna-derecha">
+                <div class="card-actores">
+                    <h3><i class="fas fa-recycle"></i> ECOOPAR · Empresa Cooperativa de Servicios Públicos</h3>
+                    <div class="agradecimiento"><i class="fas fa-heart" style="color: #f4b942;"></i> <strong>¡Gracias, ECOOPAR!</strong> Su labor de reciclaje y protección ambiental es fundamental para mantener vivo nuestro territorio.</div>
+                    <div style="margin: 1rem 0;"><p><strong>Misión:</strong> LA EMPRESA COOPERATIVA DE SERVICIOS PUBLICOS DOMICILIARIOS DE ACUEDUCTO, ALCANTARILLADO Y ASEO DE RICAURTE-ECOOPAR, está dedicada a satisfacer las necesidades de los usuarios con oportunidad, eficiencia, calidad y cobertura.</p></div>
+                    <div><p><strong>Visión:</strong> Llegar a ser una empresa líder a nivel nacional, aplicando criterios de calidad y eficiencia en la prestación de servicios públicos.</p></div>
+                    <div class="imagen-ecoopar">
+                        <img src="https://i.postimg.cc/ZnYq9PWW/ECOOPAR.jpg" alt="Fotografía ECOOPAR - Equipo y operación" onerror="this.src='https://i.postimg.cc/6QYhv30y/Whats-App-Image-2026-04-15-at-3-10-42-PM.jpg'">
+                        <div class="foto-credito" style="margin-top: 0.2rem;">Empresa Cooperativa de Acueducto, Alcantarillado y Aseo del Municipio de Ricaurte</div>
+                    </div>
+                    <div style="text-align: center; margin: 0.5rem 0 1rem 0;">
+                        <a href="https://www.facebook.com/empresa.ecoopar" target="_blank" rel="noopener noreferrer" class="facebook-link">
+                            <i class="fab fa-facebook-f"></i> Facebook ECOOPAR
+                        </a>
+                    </div>
+                    <div class="imagen-entrevista">
+                        <img src="https://i.postimg.cc/fbQgHL7y/ecopar-entrevista.jpg" alt="Entrevista ECOOPAR - gestión de residuos" onerror="this.src='https://i.postimg.cc/6QYhv30y/Whats-App-Image-2026-04-15-at-3-10-42-PM.jpg'">
+                    </div>
+                    <div class="foto-credito" style="margin-top: -0.3rem;">Entrevista a equipo ECOOPAR / Diagnóstico participativo</div>
+                    <div class="foto-credito" style="margin-top: -0.1rem; font-weight: 500;">Fuente: Equipo de Trabajo del Curso de Profundización Temática III - Derechos Humanos. Fecha: 15/03/2026</div>
+                    <div class="foto-credito" style="margin-top: -0.1rem; font-style: normal; color: #5a6e5e;">Contexto de la Foto: Visita a la oficina de ECOOPAR Ricaurte Ingeniero Duvan Oliva Velasquez, preámbulo para lograr articular a la entidad al propósito del proyecto.</div>
+                    
+                    <div class="alcaldia-texto">
+                        <i class="fas fa-landmark"></i> Alcaldía Municipal de Ricaurte Nit: 800.099.127-4<br>
+                        <strong>"Porque Ricaurte Somos Todos"</strong>
+                    </div>
+                    <div class="imagen-escudo">
+                        <img src="https://i.postimg.cc/pXfHN5r1/escudo-alcaldia.jpg" alt="Escudo Alcaldía Municipal de Ricaurte" onerror="this.src='https://i.postimg.cc/6QYhv30y/Whats-App-Image-2026-04-15-at-3-10-42-PM.jpg'">
+                    </div>
+                    <div class="foto-credito" style="margin-top: 0;">Escudo Alcaldía Municipal de Ricaurte</div>
+                    <div style="text-align: center; margin: 0.5rem 0 0.5rem 0;">
+                        <a href="https://www.ricaurte-narino.gov.co/" target="_blank" rel="noopener noreferrer" class="alcaldia-link">
+                            <i class="fas fa-globe"></i> Sitio web oficial
+                        </a>
+                    </div>
+                    <div class="imagen-oficina">
+                        <img src="https://i.postimg.cc/cLJpQVJy/ALCALDIA-OFICINA-MEDIO-AMBIENTE.jpg" alt="Oficina de Medio Ambiente Alcaldía de Ricaurte" onerror="this.src='https://i.postimg.cc/6QYhv30y/Whats-App-Image-2026-04-15-at-3-10-42-PM.jpg'">
+                    </div>
+                    <div class="justificado" style="margin-top: -0.3rem;">
+                        Oficina de Medio Ambiente - Alcaldía de Ricaurte<br>
+                        Fuente: Equipo de Trabajo del Curso de Profundización Temática III - Derechos Humanos. Fecha: 20/04/2026<br>
+                        Contexto de la Foto: Visita a la oficina de coordinación del medio ambiente en la Alcaldía Municipal de Ricaurte Ingeniero Oscar David Moreno, preámbulo para lograr articular a la entidad al propósito del proyecto.
+                    </div>
+                    <div class="foto-credito" style="margin-top: -0.1rem; font-weight: 500;">Fuente: Equipo de Trabajo del Curso de Profundización Temática III - Derechos Humanos. Fecha: 20/04/2026</div>
+                    <div class="foto-credito" style="margin-top: -0.1rem; font-style: normal; color: #5a6e5e;">Contexto de la Foto: Visita a la oficina de coordinación del medio ambiente en la Alcaldía Municipal de Ricaurte Ingeniero Oscar David Moreno, preámbulo para lograr articular a la entidad al propósito del proyecto.</div>
+                </div>
+                <div class="card-actores">
+                    <h3><i class="fas fa-female"></i> Mujeres Recicladoras de Ricaurte por la Paz</h3>
+                    <div><p><strong>Misión:</strong> Cuidado del medio ambiente y generación de ingresos a mujeres vulnerables a través del reciclaje, sensibilización ambiental y producción agroecológica.</p></div>
+                    <div style="margin: 0.8rem 0;"><p><strong>Visión:</strong> En el 2030 ser organización líder en cuidado ambiental y empoderamiento de mujeres con enfoque ecofeminista en Nariño.</p></div>
+                    <div class="info-box" style="margin-top: 0.8rem;"><h3 style="font-size: 1rem; margin-top: 0;"><i class="fas fa-hand-sparkles"></i> Funciones principales</h3><ul><li>✓ Clasificación y aprovechamiento de materiales</li><li>✓ Comercialización de residuos reutilizables</li><li>✓ Apoyo a procesos de sensibilización ambiental</li></ul></div>
+                    <div class="info-box" style="margin-top: 0.8rem; background:#fef2f0; border-left-color:#dc3545;">
+                        <h3 style="font-size: 1rem; margin-top: 0;"><i class="fas fa-exclamation-triangle"></i> Problemáticas internas</h3>
+                        <ul>
+                            <li>Falta de apoyo institucional</li>
+                            <li>Baja calidad de material reciclado</li>
+                            <li>Débil reconocimiento de su labor</li>
+                            <li>Limitaciones logísticas</li>
+                        </ul>
+                        <div style="text-align: center; margin: 15px 0 10px 0;">
+                            <img src="https://i.postimg.cc/66GZRJch/LOGO-RECICLADORAS.jpg" alt="Logo Recicladoras" style="max-width: 100%; height: auto; border-radius: 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.1);">
+                        </div>
+                        <div style="text-align: center; margin-top: 5px;">
+                            <a href="https://www.facebook.com/recicladoras.ricaurte" target="_blank" rel="noopener noreferrer" class="recicladoras-fb-link">
+                                <i class="fab fa-facebook-f"></i> Facebook Recicladoras
+                            </a>
+                        </div>
+                    </div>
+                    <div class="imagen-ricaurte" style="margin-top: 1rem;">
+                        <img src="https://lh3.googleusercontent.com/d/1gnQ791tvFxI7178RYZ9z3UdT2dlv95SW" alt="Mujeres recicladoras" style="width: 100%;">
+                        <div class="foto-credito">Mujeres Recicladoras de Ricaurte</div>
+                    </div>
+                    <div class="justificado" style="margin-top: -0.1rem; font-weight: 500;">
+                        Mujeres Recicladoras de Ricaurte<br>
+                        Fuente: Equipo de Trabajo del Curso de Profundización Temática III - Derechos Humanos. Fecha: 06/04/2026<br>
+                        Contexto de la Foto: Visita a las instalaciones de las Mujeres Recicladoras por la Paz de Ricaurte en la vía a la vereda de San Pablo para extenderles la invitación de articularlas como población objeto a la mesa entre la ESAP, Alcaldía Municipal y la empresa Cooperativa de Acueducto Alcantarillado y Aseo del Municipio de Ricaurte Nariño ECOOPAR.
+                    </div>
+                    <div class="foto-credito" style="margin-top: -0.1rem; font-weight: 500;">Fuente: Equipo de Trabajo del Curso de Profundización Temática III - Derechos Humanos. Fecha: 06/04/2026</div>
+                    <div class="foto-credito" style="margin-top: -0.1rem; font-style: normal; color: #5a6e5e;">Contexto de la Foto: Visita a las instalaciones de las Mujeres Recicladoras por la Paz de Ricaurte en la vía a la vereda de San Pablo para extenderles la invitación de articularlas como población objeto a la mesa entre la ESAP, Alcaldia Municipal y la empresa Cooperativa de Acueducto Alcantarillado y Aseo del Municipio de Ricaurte Nariño ECOOPAR.</div>
+                    <div class="imagen-recicladoras-extra">
+                        <img src="https://i.postimg.cc/3rB5dP5Q/RECICLADORAS-RICAURTE.jpg" alt="Más mujeres recicladoras de Ricaurte - enfoque natural" onerror="this.src='https://i.postimg.cc/6QYhv30y/Whats-App-Image-2026-04-15-at-3-10-42-PM.jpg'">
+                    </div>
+                    <div class="foto-credito" style="margin-top: -0.3rem;">Recicladoras de Ricaurte en su labor diaria</div>
+                    <div class="foto-credito" style="margin-top: -0.1rem; font-weight: 500;">Fuente: Asociación de Mujeres Recicla Ricaurte por la Paz, Facebook (fotografía publicada, 2026)</div>
+                    <div class="info-box" style="margin-top: 0.8rem; background: #fef9e6;"><i class="fas fa-hand-holding-heart"></i> <strong>¡Apoyemos a las recicladoras!</strong> Su labor construye paz y dignidad.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pestaña FASE 2 - DIAGNÓSTICO (textos justificados) -->
+    <div id="tabFase2" class="content-panel">
+        <div class="fase2-dos-columnas">
+            <div class="fase2-columna-izquierda">
+                <h2><i class="fas fa-clipboard-list"></i> Fase 2. Diagnóstico</h2>
+                <div class="diagnostico-detallado">
+                    <p>El diagnostico territorial del municipio de Ricaurte, Nariño, permite identificar diez problemáticas relevantes que afectan el desarrollo social, económico y ambiental, entre ellas la pobreza multidimensional, la baja productividad agropecuaria, el deterioro vial, la brecha digital, el déficit de servicios básicos, entre otros. Esta información fue obtenida a partir del Plan de Desarrollo Municipal de Ricaurte y la plataforma Terridata del Departamento Nacional de Planeación - DNP. Cada problemática fue analizada mediante la identificación de dos causas directas y dos indirectas, lo que facilita comprender su origen y las dinámicas que las generan. De esta manera, el diagnóstico se convierte en una herramienta clave para entender el contexto del municipio de Ricaurte y orientar acciones que contribuyan a mejorar las condiciones de vida de la población. A continuación, se presentan los principales problemáticas relevantes:</p>
+                    
+                    <h4>1. Alta incidencia de pobreza multidimensional en el municipio de Ricaurte (71,9%)</h4>
+                    <div class="causa-item">Causa directa 1: bajos ingresos de la población, especialmente en el sector rural. Lo cual limita la capacidad de los hogares para satisfacer necesidades básicas como alimentación, vivienda y educación.</div>
+                    <div class="causa-item">Causa indirecta 1: debilidad en la infraestructura productiva del municipio de Ricaurte. La baja tecnificación, el acceso limitado a mercados y la escasa inversión afectan la generación de ingresos sostenibles, lo que se traduce en bajos ingresos para la población.</div>
+                    <div class="causa-item">Causa directa 2: limitado acceso a servicios básicos de calidad. Se evidencian dificultades en el acceso a servicios como agua potable, saneamiento, educación y salud, lo cual incide directamente en las condiciones de vida de la población.</div>
+                    <div class="causa-item">Causa indirecta 2: baja diversificación de la economía local. La dependencia de actividades económicas tradicionales reduce la inversión en infraestructura social y limita la capacidad del municipio para garantizar servicios básicos de calidad.</div>
+                    
+                    <h4>2. Baja competitividad y productividad del sector agropecuario</h4>
+                    <div class="causa-item">Causa directa 1: predominio del minifundio. Esto implica que la tierra está dividida en pequeñas parcelas, lo que limita la capacidad de producción, reduce la rentabilidad y dificulta la implementación de procesos agrícolas eficientes.</div>
+                    <div class="causa-item">Causa indirecta 1: falta de implementación de tecnologías agrícolas. La baja adopción de tecnología en el campo (maquinaria, riego, asistencia técnica) impide mejorar la productividad, lo que refuerza la permanencia de sistemas de producción poco eficientes como el minifundio.</div>
+                    <div class="causa-item">Causa directa 2: predominio del microfundio (tierras de 1 a 5 hectáreas o menos). Estas extensiones reducidas no permiten generar economías de escala, afectando la competitividad del sector agropecuario.</div>
+                    <div class="causa-item">Causa indirecta 2: dificultades en el ordenamiento social de la propiedad rural. La falta de regulación y planificación en la distribución de la tierra contribuye a la fragmentación del territorio, generando microfundios y limitando el desarrollo productivo.</div>
+                    
+                    <h4>3. Deficiente estado de la infraestructura vial</h4>
+                    <div class="causa-item">Causa directa 1: deterioro de las vías que conectan con centros poblados. El mal estado de estas vías dificulta el transporte de productos, el acceso a servicios y la movilidad de la población.</div>
+                    <div class="causa-item">Causa indirecta 1: dispersión geográfica de las comunidades. La ubicación aislada de muchas comunidades incrementa la dificultad y el costo de mantener en buen estado la infraestructura vial.</div>
+                    <div class="causa-item">Causa directa 2: mal estado de la vía principal Pasto-Tumaco en el perímetro urbano. Esta vía presenta deterioro que afecta la conectividad regional y el desarrollo económico del municipio de Ricaurte.</div>
+                    <div class="causa-item">Causa indirecta 2: limitaciones en los recursos para el mantenimiento vial. La insuficiente asignación de recursos impide realizar mantenimientos constantes, lo que acelera el deterioro de las vías.</div>
+                    
+                    <h4>4. Brecha digital y falta de acceso a las TIC</h4>
+                    <div class="causa-item">Causa directa 1: insuficiente infraestructura de conectividad en zonas rurales. Muchas comunidades no cuentan con acceso estable a internet, lo que limita el acceso a información, educación y oportunidades.</div>
+                    <div class="causa-item">Causa indirecta 1: geografía de difícil acceso. Las condiciones geográficas del territorio dificultan la instalación de infraestructura tecnológica.</div>
+                    <div class="causa-item">Causa directa 2: insuficiente conectividad en resguardos indígenas. Estas comunidades presentan mayores barreras de acceso a tecnologías de la información.</div>
+                    <div class="causa-item">Causa indirecta 2: falta de inversión histórica en tecnologías rurales. La baja priorización de inversión en zonas rurales ha generado una brecha digital persistente.</div>
+                    
+                    <h4>5. Inseguridad ciudadana por incremento de hurtos</h4>
+                    <div class="causa-item">Causa directa 1: aumento dramático en el hurto a residencias (150% entre 2021-2022). Se ha evidenciado un incremento significativo en robos, afectando la seguridad de los hogares.</div>
+                    <div class="causa-item">Causa indirecta 1: presencia de economía ilegales. Las actividades ilícitas generan entornos propios para el delito y la inseguridad.</div>
+                    <div class="causa-item">Causa directa 2: aumento dramático en el hurto a motocicletas (300% en 2022). El robo de vehículos se ha incrementado, afectando la movilidad y economía de los ciudadanos.</div>
+                    <div class="causa-item">Causa indirecta 2: debilidad en las medidas de control y prevención. La falta de vigilancia y control en puntos críticos facilita la ocurrencia de estos delitos.</div>
+                    
+                    <h4>6. Alta vulneración ante amenazas naturales</h4>
+                    <div class="causa-item">Causa directa 1: exposición a riesgos por vulcanismo (volcán Cumbal), fallas geológicas (Junín Sambiambí). La ubicación del Municipio lo hace susceptible a eventos naturales como erupciones o movimientos sísmicos.</div>
+                    <div class="causa-item">Causa indirecta 1: falta de ordenamiento territorial con enfoque de riesgo. La ausencia de planificación adecuada aumenta la exposición de la población a estos riesgos.</div>
+                    <div class="causa-item">Causa directa 2: exposición a riesgos por procesos erosivos. La degradación del suelo incrementa la probabilidad de deslizamientos y afectaciones ambientales.</div>
+                    <div class="causa-item">Causa indirecta 2: falta de planificación frente al cambio climático. La ausencia de estrategias de adaptación agrava los efectos de los fenómenos naturales.</div>
+                    
+                    <h4>7. Carencia de una planificación turística organizada</h4>
+                    <div class="causa-item">Causa directa 1: falta de un plan de desarrollo turístico municipal. No existe una hoja de ruta clara para impulsar el turismo en el territorio.</div>
+                    <div class="causa-item">Causa indirecta 1: falta de capacitación en el sector turístico. La comunidad no cuenta con formación para desarrollar actividades turísticas sostenibles.</div>
+                    <div class="causa-item">Causa directa 2: falta de infraestructura turística básica. La ausencia de servicios adecuados limita la llegada de visitantes.</div>
+                    <div class="causa-item">Causa indirecta 2: baja sensibilización sobre turismo sostenible. No se reconoce planamente el potencial turístico del territorio.</div>
+                    
+                    <h4>8. Conflictos derivados de la tenencia de la tierra</h4>
+                    <div class="causa-item">Causa directa 1: problemas en la formalización de la propiedad. Muchas tierras no cuentan con títulos legales, generando conflictos.</div>
+                    <div class="causa-item">Causa indirecta 1: debilidad institucional en el ordenamiento rural. La falta de control estatal dificulta la regulación de la propiedad.</div>
+                    <div class="causa-item">Causa directa 2: problemas en la formalización del uso del suelo. No hay claridad sobre el uso adecuado del territorio.</div>
+                    <div class="causa-item">Causa indirecta 2: falta de planificación productiva del territorio. Esto genera conflictos y uso inadecuado del suelo.</div>
+                    
+                    <h4>9. Elevada afectación por el conflicto armado y victimización</h4>
+                    <div class="causa-item">Causa directa 1: presencia de minas antipersonal. Esto pone en riesgo la vida y limita el uso del territorio.</div>
+                    <div class="causa-item">Causa indirecta 1: ubicación estratégica para cultivos ilícitos. El territorio es atractivo para economías ilegales.</div>
+                    <div class="causa-item">Causa directa 2: presencia de actos terroristas. La violencia afecta la seguridad y estabilidad del municipio.</div>
+                    <div class="causa-item">Causa indirecta 2: ubicación estratégica para comercio ilegal. Facilita dinámicas de conflicto armado.</div>
+                    
+                    <h4>10. Déficit de vivienda y servicios públicos en zonas rurales</h4>
+                    <div class="causa-item">Causa directa 1: baja cobertura de agua potable y saneamiento. Muchas comunidades no tienen acceso a servicios básicos adecuados.</div>
+                    <div class="causa-item">Causa indirecta 1: dispersión poblacional. Las grandes distancias dificultan la provisión de servicios.</div>
+                    <div class="causa-item">Causa directa 2: baja cobertura de energía eléctrica. Algunas zonas rurales no cuentan con acceso continuo a electricidad.</div>
+                    <div class="causa-item">Causa indirecta 2: altos costos de infraestructura. La dispersión aumenta los costos de implementación de servicios públicos.</div>
+                    
+                    <h4>Gestión inadecuada de residuos sólidos y su impacto en la vulneración a un ambiente sano en el casco urbano de Ricaurte - Nariño.</h4>
+                    <p>Una vez identificadas las problemáticas presentes en el municipio de Ricaurte, resulta importante destacar aquella que afecta directamente el derecho a un ambiente sano en el casco urbano: la gestión inadecuada de residuos sólidos y su impacto sobre el entorno ambiental. Esta situación genera afectaciones sobre las fuentes hídricas, los espacios públicos y la calidad de vida de la comunidad, evidenciando una vulneración de este derecho colectivo. A partir del diagnóstico realizado, se identificaron dos causas directas y dos causas indirectas que se encuentran interrelacionadas y contribuyen a la persistencia de la problemática en el territorio.</p>
+                    <div class="causa-item">1. Causa directa: Manejo inadecuado de residuos sólidos por parte de la comunidad del casco urbano de Ricaurte. La mayoría de las viviendas no realizan correctamente la separación en la fuente ni la separación adecuada de los residuos (orgánico, inorgánico y reciclado). Existe escasa conciencia ambiental sobre clasificación, reducción y reutilización de residuos sólidos.</div>
+                    <div class="causa-item">a. Causa indirecta: Falta de educación ambiental permanente. No se evidencian campañas continuas de sensibilización en el casco urbano del Municipio de Ricaurte por parte de la Coordinación Ambiental municipal, ni la empresa ECOOPAR. Existe insuficiencia en programas sostenidos de gestión ambiental y residuos sólidos.</div>
+                    <div class="causa-item">2. Causa directa: Disposición inadecuada de residuos sólidos en el casco urbano del municipio de Ricaurte. Esta situación se manifiesta en la acumulación de desechos en espacios públicos, vías y cercanías de fuentes hídricas, generando contaminación ambiental y afectaciones al derecho a un ambiente sano, como resultado de la limitada educación ambiental en la comunidad y la baja implementación de campañas de sensibilización.</div>
+                    <div class="causa-item">b. Causa indirecta: Débil articulación institucional entre la administración municipal de Ricaurte, ECOOPAR, la Asociación de Mujeres Recicla Ricaurte por la Paz y la comunidad del casco urbano de Ricaurte. Esta desarticulación limita la formulación e implementación de estrategias integrales de educación ambiental y gestión de residuos sólidos, lo que reduce la efectividad de las acciones preventivas y favorece prácticas inadecuadas de disposición de residuos sólidos en el territorio.</div>
+                    
+                    <h4>Tipos de información</h4>
+                    <p>Para el desarrollo del diagnóstico territorial, se utilizan dos tipos de información: cuantitativa y cualitativa.</p>
+                    <p>La información cuantitativa se obtuvo a través de la aplicación de un formulario en Google Forms "Diagnóstico sobre la gestión de residuos sólidos y el derecho a un ambiente sano en el casco urbano del municipio de Ricaurte – Nariño" a 60 personas del casco urbano del Municipio de Ricaurte, permitiendo identificar tendencias y comportamientos frente al manejo de residuos.</p>
+                    <p>Por su parte, la información cualitativa se recolectó mediante entrevistas a actores clave del territorio (representante legal de la Asociación de Mujeres Recicla Ricaurte por la Paz, coordinador ambiental del municipio de Ricaurte y gerente de ECOOPAR), lo que permite profundizar en las percepciones, problemáticas y dinámicas institucionales y comunitarias relacionadas con la gestión de residuos sólidos.</p>
+
+                    <div style="margin-top: 1rem; padding: 0.9rem; background: #fefcf5; border-left: 5px solid #f4b942; border-radius: 16px;">
+                        <p style="font-size: 0.9rem; margin-bottom: 0.5rem;">El diagnóstico sobre la gestión de residuos en Ricaurte, Nariño, revela una crítica deficiencia en la cultura ambiental, ya que el 66.7% de los encuestados nunca separa sus residuos. Esta situación se agrava por una percepción negativa del servicio de aseo, pues el 78.3% considera que la gestión actual es inadecuada y el 91.7% observa basura frecuentemente en espacios públicos. Existe un desconocimiento masivo (88.3%) tanto de capacitaciones ambientales como de la labor de la Asociación de Mujeres Recicla por la Paz.</p>
+                        <div class="foto-credito" style="margin-top: 0.3rem; text-align: left;">Fuente: Equipo de Trabajo del Curso de Profundización Temática III - Derechos Humanos. Fecha: 27/04/2026, Diagnóstico sobre la gestión de residuos sólidos y el derecho a un ambiente sano en el casco urbano del municipio de Ricaurte - Nariño</div>
+                    </div>
+                    
+                    <div>
+                        <h4>Posibles alianzas y articulación intermunicipal</h4>
+                        <p>Como complemento al diagnóstico realizado en el municipio de Ricaurte, se identifica una experiencia significativa en el municipio de Mallama relacionada con una "campaña comunitaria de limpieza del Río Verde afluente al Río Guiza", en la cual participaron líderes sociales, estudiantes de la ESAP y organizaciones de apoyo. Esta iniciativa evidencia la importancia del trabajo articulado entre comunidad, instituciones y actores externos para la gestión adecuada de residuos sólidos y la protección de las fuentes hídricas. En este sentido, se plantea como una oportunidad de generación de alianzas intermunicipales que permitan replicar este tipo de estrategias en Ricaurte, fortaleciendo la participación ciudadana, la educación ambiental y el compromiso colectivo frente al cuidado del entorno.</p>
+                    </div>
+                    
+                    <div>
+                        <h4>Análisis estratégico y conceptual</h4>
+                        <p>El análisis integrado de la información cualitativa (entrevistas) y cuantitativa (formulario) evidencia que la problemática de la gestión de residuos sólidos en el municipio de Ricaurte no responde a un único factor, sino a una interacción compleja entre debilidades estructurales, culturales e institucionales. Desde el componente social, se identifica una baja apropiación de prácticas ambientales, reflejada en escasa separación en la fuente, la limitada participación comunitaria y el desconocimiento generalizado sobre el derecho a un ambiente sano. Estos hallazgos se articulan con las percepciones de los actores entrevistados, quienes coinciden en señalar la falta de educación ambiental como uno de los principales determinantes del problema, lo que evidencia una brecha significativa entre el conocimiento técnico institucional y las prácticas cotidianas en la comunidad.</p>
+                        <p>Desde una perspectiva estratégica, si bien existen avances en el ámbito institucional como la actualización del PGIRS, la prestación del servicio de recolección y el apoyo a organizaciones comunitarias, estos resultan insuficientes frente a la magnitud de la problemática. La información recopilada permite identificar una débil articulación entre actores clave (Alcaldía de Ricaurte, empresa de aseo ECOOPAR, Asociación de Mujeres Recicla Ricaurte por la Paz y la comunidad), lo que limita la efectividad de las acciones implementadas. Asimismo, se evidencian restricciones operativas y logísticas que afectan la cobertura y eficiencia del servicio, así como una baja visibilidad y reconocimiento del rol de la Asociación de Mujeres Recicla Ricaurte por la Paz, pese a si impacto significativo en aprovechamiento de residuos. En este sentido, la gobernanza ambiental se presenta como un aspecto crítico que requiere fortalecimiento mediante estrategias de coordinación interinstitucional y participación ciudadana activa.</p>
+                        <p>Desde el enfoque conceptual de Derechos Humanos, los resultados permiten concluir que la problemática de los residuos sólidos trasciende lo ambiental y se configura como una vulneración del derecho colectivo a un ambiente sano. Aunque una parte importante de la comunidad reconoce esta relación, persisten vacíos en su comprensión y ejercicio, lo que limita la exigibilidad de este derecho. No obstante, la disposición manifestada por la población para participar en procesos de capacitación representa una oportunidad estratégica para la implementación de acciones de intervención. En consecuencia, se hace necesario diseñar estrategias integrales que articulen educación ambiental, fortalecimiento institucional y participación comunitaria, orientadas no solo a mejorar la gestión de residuos sólidos, sino a consolidar una cultura ambiental sostenible en el Municipio de Ricaurte.</p>
+                    </div>
+                    
+                    <div>
+                        <h4>Cierre de Fase 2: Territorio (Diagnóstico)</h4>
+                        <p>La fase de diagnóstico territorial permite recopilar y analizar información clave mediante entrevistas y encuestas aplicadas a la comunidad y actores institucionales del municipio de Ricaurte, identificando problemáticas relacionadas con la baja cultura ambiental, debilidades en la articulación institucional y deficiencias en la gestión de residuos sólidos, permitiendo conocer el contexto real en el cual se desarrolla la problemática. Estos resultados constituyen la base para avanzar hacia la siguiente fase de diseño de intervención, orientada a la formulación de soluciones con enfoque territorial y de derechos humanos. En esta fase se diseña la estrategia de capacitación dirigida a actores clave del territorio, definiendo las temáticas, objetivos, metodología y alcance, así como la elaboración de material pedagógico, incluyendo el plegable informativo sobre la adecuada separación de residuos sólidos y la promoción del derecho a un ambiente sano en el casco urbano del municipio de Ricaurte.</p>
+                    </div>
+                    
+                    <div class="ref-diagnostico" style="text-align: justify;">
+                        <strong>Referencias:</strong><br>
+                        Plan de Desarrollo Territorial para el Municipio de Ricaurte - Nariño "porque Ricaurte somos todos". Disponible en: <a href="https://alcaldiaricaurtenarino.micolombiadigital.gov.co/sites/alcaldiaricaurtenarino/content/files/000433/21648_plan-desarrollo_20242027_final.pdf" target="_blank" rel="noopener noreferrer">https://alcaldiaricaurtenarino.micolombiadigital.gov.co/sites/alcaldiaricaurtenarino/content/files/000433/21648_plan-desarrollo_20242027_final.pdf</a><br>
+                        TerriData: DNP. (2026). TerriData. Disponible en: <a href="https://terridata.dnp.gov.co/index-app.html#/perfiles/52612" target="_blank" rel="noopener noreferrer">https://terridata.dnp.gov.co/index-app.html#/perfiles/52612</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="fase2-columna-derecha">
+                <div class="video-card">
+                    <h3><i class="fab fa-google-drive"></i> Entrevista Representante Mujeres Recicladoras</h3>
+                    <div id="videoEntrevista-container">
+                        <div id="videoEntrevista-thumbnail" class="video-thumbnail-container" onclick="loadVideo('videoEntrevista', '1I9PTcoqfd8Tiy36oSkVqWK-TrNktMmpm')">
+                            <img src="https://i.postimg.cc/GpLw6rCf/foto-entrevista-mejorada.png" alt="Thumbnail Entrevista Mujeres Recicladoras">
+                            <div class="play-button-overlay">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div id="videoEntrevista-frame" class="video-frame-container">
+                            <iframe src="https://drive.google.com/file/d/1I9PTcoqfd8Tiy36oSkVqWK-TrNktMmpm/preview" allow="autoplay" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                    <div class="justificado video-descripcion">
+                        <strong>Fuente:</strong> Equipo de Trabajo del Curso de Profundización Temática III - Derechos Humanos.<br>
+                        <strong>Fecha del registro fílmico:</strong> 26 de abril de 2026.<br>
+                        <strong>Lugar:</strong> Municipio de Ricaurte, vereda San Pablo<br>
+                        A partir de la entrevista realizada a Patricia Agreda, representante de la Asociación de Mujeres Recicla Ricaurte por la Paz, se evidencia el importante papel que desempeña la asociación en el aprovechamiento de residuos y generación de ingresos para mujeres en condición de vulnerabilidad. Sin embargo, se identifica como principal dificultad la baja cultura ciudadana en la separación de residuos desde la fuente, lo que afecta directamente su labor. Asimismo, se destacan limitaciones en apoyo institucional, especialmente en términos económicos y de infraestructura. En conjunto, los resultados reflejan la necesidad de fortalecer la educación ambiental y el respaldo a la asociación de recicladoras.
+                    </div>
+                    <div style="text-align: center; margin-top: 0.5rem;">
+                        <a href="https://docs.google.com/document/d/19Iv_Bd0b_t8c6JtoU94BLvQoQGChgYZP/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="formulario-link" style="background-color: #1a6e4a;">
+                            <i class="fas fa-file-alt"></i> Análisis Entrevista 1
+                        </a>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <h3><i class="fas fa-water"></i> Campaña de Limpieza Río Verde (afluente al Río Güiza)</h3>
+                    <div id="videoLimpieza-container">
+                        <div id="videoLimpieza-thumbnail" class="video-thumbnail-container" onclick="loadVideo('videoLimpieza', '1EHsnkFZ1jNjSfbj1qID90kVJUK08owOU')">
+                            <img src="https://i.postimg.cc/K8pWVNK2/CAMPANA-RIO-VERDE.png" alt="Thumbnail Campaña de Limpieza Río Verde">
+                            <div class="play-button-overlay">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div id="videoLimpieza-frame" class="video-frame-container">
+                            <iframe src="https://drive.google.com/file/d/1EHsnkFZ1jNjSfbj1qID90kVJUK08owOU/preview" allow="autoplay" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                    <div class="justificado video-descripcion">
+                        <strong>Fuente:</strong> Equipo de Trabajo del Curso de Profundización Temática III - Derechos Humanos.<br>
+                        <strong>Fecha del registro fílmico:</strong> 19 de abril de 2026.<br>
+                        <strong>Lugar:</strong> Río Miraflores, Mallama (confluencia con el río Guisa)<br>
+                        El video muestra una jornada de limpieza en la unión de los ríos Miraflores y Guisa, donde se recolectaron residuos sólidos como botellas plásticas. Participaron equipos de desminado humanitario, comunidades locales y estudiantes de la ESAP. La actividad resalta el trabajo conjunto, la importancia de cuidar los recursos hídricos y busca sensibilizar a la comunidad sobre la necesidad del reciclaje y la adecuada gestión de los residuos. Para los subtítulos del video dirigirse al link en YouTube: <a href="https://www.youtube.com/watch?v=QkXaPc0zsiU" target="_blank">https://www.youtube.com/watch?v=QkXaPc0zsiU</a>
+                    </div>
+                </div>
+                
+                <div class="reproductor-audio-container">
+                    <h3 style="margin-top: 0; margin-bottom: 0.6rem; color: #2c5a44;">
+                        <i class="fas fa-headphones"></i> Entrevista Oficina de Medio Ambiente Alcaldía Municipal de Ricaurte
+                    </h3>
+                    <audio id="audioDiagnostico" controls preload="metadata">
+                        <source src="https://archive.org/download/audio-entrevista-alcaldia/AUDIO%20ENTREVISTA-ALCALDIA.mp3" type="audio/mpeg">
+                        <source src="https://archive.org/download/audio-entrevista-alcaldia/AUDIO%20ENTREVISTA-ALCALDIA.mp4" type="audio/mp4">
+                        <source src="https://ia801600.us.archive.org/5/items/audio-entrevista-alcaldia/AUDIO%20ENTREVISTA-ALCALDIA.mp4" type="audio/mp4">
+                        Tu navegador no soporta el elemento de audio.
+                    </audio>
+                    <div class="justificado" style="font-size: 0.75rem; margin-top: 0.5rem; color: #5a6e5e;">
+                        Fuente: Equipo de Trabajo del Curso de Profundización Temática III - Derechos Humanos.<br>
+                        Fecha del registro fílmico: 29 de abril de 2026.<br>
+                        Lugar: Alcaldía Municipal de Ricaurte - Ricaurte Nariño.
+                    </div>
+                    <div class="justificado analisis-alcaldia">
+                        La entrevista demuestra los puntos críticos de contaminación por mala disposición de los residuos, la administración busca fortalecer la educación ambiental ante el limitado compromiso ciudadano. Entre las metas del cuatrienio destacan la reforestación, el mantenimiento de áreas públicas y el fomento de denuncias mediante PQR. Un logro clave es el apoyo a las mujeres recicladoras, quienes recuperan 8 toneladas de material mensualmente. El éxito ambiental depende ahora de transformar los hábitos de los hogares y garantizar la infraestructura necesaria. El objetivo final es asegurar el cumplimiento del derecho constitucional a un ambiente sano.
+                    </div>
+                    <div style="text-align: center; margin-top: 0.8rem;">
+                        <a href="https://docs.google.com/document/d/1p6CKBCmstp1gwwarVsAKa2WAkXPSFGUE/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="formulario-link" style="background-color: #1a6e4a;">
+                            <i class="fas fa-file-alt"></i> Análisis Entrevista
+                        </a>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <h3><i class="fab fa-google-drive"></i> Entrevista Gerente ECOOPAR</h3>
+                    <div id="videoEcoopar-container">
+                        <div id="videoEcoopar-thumbnail" class="video-thumbnail-container" onclick="loadVideo('videoEcoopar', '18MnOqOP190JfRDs3ijzDnY_vI8MNLaIi')">
+                            <img src="https://i.postimg.cc/Ls3H6VH5/entrevista-karol.png" alt="Thumbnail Entrevista Gerente ECOOPAR">
+                            <div class="play-button-overlay">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div id="videoEcoopar-frame" class="video-frame-container">
+                            <iframe src="https://drive.google.com/file/d/18MnOqOP190JfRDs3ijzDnY_vI8MNLaIi/preview" allow="autoplay" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                    <div class="video-descripcion">
+                        <strong>Fuente:</strong> Equipo de Trabajo del Curso de Profundización Temática III - Derechos Humanos.<br>
+                        <strong>Fecha del registro fílmico:</strong> 30 de abril de 2026.<br>
+                        <strong>Lugar:</strong> Oficina de Gerencia ECOOPAR<br>
+                        <strong>Entrevistado:</strong> Ing. Daniel Oliva, Gerente ECOOPAR<br>
+                        <div class="justificado analisis-gerente">
+                            La gestión de residuos en Ricaurte es eficiente en cobertura, aunque enfrenta retrasos por fallas técnicas en el vehículo compactador. El principal desafío es la falta de educación ambiental ciudadana, lo que impide la correcta separación en la fuente. Esta situación genera contaminación visual, olores y riesgos a la salud pública que afectan el potencial turístico local. ECOOPAR busca optimizar rutas para eliminar puntos críticos y mejorar la salubridad del municipio. Resulta clave articular esfuerzos entre la Alcaldía y la comunidad para fortalecer a la asociación de mujeres recicladoras. Se requiere inversión en infraestructura y capacitación para potenciar el aprovechamiento de materiales reciclables.
+                        </div>
+                        Para los subtítulos del video dirigirse al link en YouTube: <a href="https://www.youtube.com/watch?v=733MYdoFqcg" target="_blank">https://www.youtube.com/watch?v=733MYdoFqcg</a>
+                        <div style="text-align: center; margin-top: 0.8rem;">
+                            <a href="https://docs.google.com/document/d/1xVcyJePKKa8_m9LdIj_NETw1Z-1BAUjp/edit?usp=sharing&ouid=100092110644786361384&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="analisis-link-3">
+                                <i class="fas fa-file-alt"></i> Análisis Entrevista No 3
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="imagen-formulario">
+                    <div class="titulo-encuesta">Encuesta y Resultados Gestión de Residuos Solidos</div>
+                    <img src="https://i.postimg.cc/T2yHLm48/KELLY-Y-CELULAR.png" alt="Formulario encuesta - Diagnóstico gestión de residuos sólidos">
+                    <div class="justificado foto-credito" style="margin-top: 0.3rem;">
+                        Fuente: Equipo de Trabajo del Curso de Profundización Temática III - Derechos Humanos. Fecha: 27/04/2026, Diagnóstico sobre la gestión de residuos sólidos y el derecho a un ambiente sano en el casco urbano del municipio de Ricaurte – Nariño
+                    </div>
+                    <div style="text-align: center; margin-top: 0.5rem;">
+                        <a href="https://forms.gle/hTRoKT32VSF1Si1b8" target="_blank" rel="noopener noreferrer" class="formulario-link">
+                            <i class="fas fa-file-alt"></i> Formulario encuesta
+                        </a>
+                    </div>
+                    <div class="analisis-texto">
+                        <div class="justificado">
+                            <strong>Análisis de resultados de formulario:</strong> "Diagnóstico sobre la gestión de residuos sólidos y el derecho a un ambiente sano en el casco urbano del municipio de Ricaurte - Nariño"
+                        </div>
+                        <a href="https://esapedu-my.sharepoint.com/:b:/g/personal/tania_ordonez_esap_edu_co/IQB1Qod_CJkFTqDT7wOf_lBrAY_8q01tg-etrJWIFmVavmU?e=XkEEXa" target="_blank" rel="noopener noreferrer" class="analisis-link">
+                            <i class="fas fa-chart-bar"></i> Ver análisis de resultados
+                        </a>
+                        <br>
+                        <div class="justificado titulo-oficios">
+                            <i class="fas fa-file-signature"></i> Oficios, trámites, invitaciones y solicitudes realizados como estudiantes de la ESAP ante la Asociación de Mujeres Recicladoras por la Paz, Gerente de la Empresa Cooperativa de Acueducto y Alcantarillado y Aseo del Municipio de Ricaurte - ECOOPAR, la oficina del medio ambiente en la Alcaldía Municipal de Ricaurte, solicitud de auditorio del Hospital Ricaurte para el desarrollo de la Capacitación.
+                        </div>
+                        <div class="imagen-tramites">
+                            <img src="https://i.postimg.cc/bNKXwPHz/tramites-oficiales.jpg" alt="Trámites oficiales">
+                        </div>
+                        <a href="https://drive.google.com/file/d/1PCDs0386j3IduiUCisUV6WDFciIg_4fj/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="tramites-link">
+                            <i class="fas fa-file-alt"></i> Trámites Oficiales
+                        </a>
+                    </div>
+                </div>
+
+                <div class="imagen-mala-disposicion">
+                    <img src="https://i.postimg.cc/3w8tKfqc/mala-dosposicion-de-basuras.png" alt="Mala disposición de residuos en el casco urbano de Ricaurte">
+                    <div class="justificado foto-credito">
+                        Mala disposición de residuos en el casco urbano de Ricaurte Nariño. Fuente de la imagen: Facebook ECOOPAR link: <a href="https://www.facebook.com/photo/fbid=273959604723590&set=pb.100063286580129.-2207520000" target="_blank">https://www.facebook.com/photo/fbid=273959604723590&set=pb.100063286580129.-2207520000</a> Fecha: 28/04/2026. El contexto de la imagen es recurrente en el casco urbano de Ricaurte Nariño, muchos hogares disponen de los residuos fuera de los horarios establecidos por la empresa de ECOOPAR en donde afecta el contorno no solo en la contaminación ambiental sino también en la contaminación visual.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pestaña FASE 3 - DISEÑO DE INTERVENCIÓN (textos justificados) -->
+    <div id="tabFase3" class="content-panel">
+        <div class="fase1-dos-columnas">
+            <div class="fase1-columna-izquierda">
+                <h2><i class="fas fa-drafting-compass"></i> Fase 3 Diseño de Intervención</h2>
+                
+                <div class="diagnostico-detallado" style="border-left-color: #f4b942;">
+                    <p>A partir de los hallazgos obtenidos en la identificación del problema y el diagnóstico territorial, se diseña una propuesta de intervención orientada a contribuir al fortalecimiento del derecho a un ambiente sano en el casco urbano del municipio de Ricaurte, Nariño. La propuesta surge como respuesta a la problemática relacionada con la inadecuada gestión de residuos sólidos, identificada como un factor que afecta a las fuentes hídricas urbanas, la salud pública y las condiciones ambientales del territorio.</p>
+                    <p>La intervención se estructura desde un enfoque institucional y participativo, entendiendo que la solución de esta problemática no depende exclusivamente de un actor, sino de la articulación entre instituciones públicas, organizaciones sociales y comunidad. En este sentido, se propone generar espacios de diálogos, formación y corresponsabilidad entre la Alcaldía municipal de Ricaurte, la empresa de aseo ECOOPAR, la Asociación de Mujeres Recicla Ricaurte por la Paz y los habitantes del casco urbano, con el propósito de fortalecer prácticas de educación ambiental y manejo adecuado de residuos sólidos.</p>
+                    <p>Como estrategia central de intervención, se diseña una presentación para la capacitación comunitaria denominada "Tendiendo puentes en cooperación territorial por el derecho a un ambiente sano en el casco urbano del municipio de Ricaurte", concebida como un escenario de formación y construcción colectiva de compromisos ambientales. La capacitación se plantea con un enfoque de derechos humanos, educación ambiental y fortalecimiento institucional, buscando no sólo sensibilizar a los participantes frente a la problemática, sino también promover acciones concretas orientadas al cambio de hábitos y al fortalecimiento de la cooperación territorial.</p>
+                    <p>Como parte del diseño de la estrategia de intervención, se elabora un plegable informativo e invitacional, diseñado mediante herramientas tecnológicas (Google Gemini), con el propósito de convocar a los diferentes actores institucionales, comunitarios y ambientales a participar en la jornada de capacitación denominada "Tendiendo puentes en cooperación territorial por el derecho a un ambiente sano en el casco urbano del municipio de Ricaurte". Este material incluye información relacionada con el objetivo de la capacitación, la importancia de la protección del derecho a un ambiente sano y orientaciones básicas sobre la adecuada gestión de residuos sólidos, el reciclaje y el código de colores para la separación en la fuente. De esta manera, el plegable permite fortalecer el proceso de convocatoria y sensibilización previa, motivando la participación de actores como la Asociación de Mujeres Recicla Ricaurte por la Paz, la empresa ECOOPAR, representantes de la alcaldía municipal y miembros de la comunidad del casco urbano del municipio de Ricaurte. Así, el plegable se constituye como una herramienta de apoyo dentro del proceso de intervención, orientada a promover la asistencia, el diálogo y la construcción colectiva de compromisos ambientales frente a la problemática identificada.</p>
+                    <p>En este sentido, la capacitación se diseña con el propósito de fortalecer el conocimiento de los actores intervinientes sobre el derecho humano a un ambiente sano, así como fomentar prácticas responsables relacionadas con la separación de la fuente, el reciclaje y la protección de los recursos naturales del municipio de Ricaurte.</p>
+                    <p>La metodología propuesta contempla un espacio participativo de diálogo entre instituciones y comunidad, donde se prioriza el intercambio de experiencias, la reflexión colectiva y la construcción de acuerdos frente a la problemática ambiental del municipio. Asimismo, se plantea una estrategia pedagógica basada en lenguaje claro, recursos visuales y ejemplos contextualizados a la realidad territorial en el casco urbano del municipio de Ricaurte.</p>
+                    
+                    <h4>Dentro del diseño temático de la capacitación se proyecta abordar los siguientes contenidos:</h4>
+                    <p><strong>1. Derecho a un ambiente sano como derecho humano</strong><br>Se propone desarrollar una reflexión sobre la importancia del ambiente sano como un derecho fundamental, explicando su relación con la salud, la calidad de vida, el agua potable y la dignidad humana. Además, se incluye el sustento normativo nacional, especialmente el artículo 79 de la Constitución Política de Colombia.</p>
+                    <p><strong>2. Problemática ambiental asociada al manejo de residuos sólidos en Ricaurte</strong><br>Se plantea explicar las afectaciones generadas por la disposición inadecuada de residuos sólidos en calles, espacios públicos y fuentes hídricas del municipio, resaltando los impactos ambientales y sanitarios que esto ocasiona.</p>
+                    <p><strong>3. Cultura ambiental y separación adecuada de residuos</strong><br>Se diseña un componente pedagógico orientado a fortalecer el conocimiento sobre la correcta clasificación de residuos sólidos según el código de colores establecido en la Resolución 2184 de 2019, promoviendo hábitos responsables desde los hogares.</p>
+                    <p><strong>4. Reconocimiento de la labor de las mujeres recicladoras</strong><br>La propuesta incluye un espacio de sensibilización sobre el papel de la Asociación de Mujeres Recicla Ricaurte por la Paz, resaltando su aporte ambiental, económico y social dentro del Municipio, así como la necesidad de fortalecer el reconocimiento y dignificación de su trabajo.</p>
+                    <p><strong>5. Cooperación territorial y participación ciudadana</strong><br>Se propone fomentar el trabajo conjunto entre la comunidad, instituciones y organizaciones sociales, promoviendo la construcción de compromisos ambientales y la participación comunitaria como mecanismos para la protección del derecho colectivo a un ambiente sano.</p>
+                    <p><strong>6. Estrategias comunitarias para la transformación ambiental</strong><br>Finalmente, se proyecta promover acciones de educación ambiental sostenidas en el territorio, incluyendo campañas pedagógicas, jornadas de sensibilización y estrategias comunitarias de reciclaje y limpieza.</p>
+                    
+                    <p>Como apoyo al proceso formativo, se diseña un flayer informativo (ver anexo No. 1) con fines pedagógicos, orientado a facilitar la comprensión de la adecuada separación de residuos sólidos en el casco urbano del municipio de Ricaurte. Este material fue elaborado mediante herramientas digitales (Google Gemini) y pensado como un recurso de fácil acceso y comprensión para la comunidad.</p>
+                    <p>El contenido del plegable incluye información relacionada con:</p>
+                    <ul style="margin-left: 2rem;">
+                        <li>✓ El derecho a un ambiente sano como derecho humano.</li>
+                        <li>✓ La importancia de proteger las fuentes hídricas y reducir la contaminación.</li>
+                        <li>✓ El código de colores para la clasificación de residuos sólidos (blanco, negro y verde).</li>
+                        <li>✓ Recomendaciones prácticas para realizar la separación en la fuente desde el hogar.</li>
+                        <li>✓ La importancia de apoyar la labor de la Asociación de Mujeres Recicla Ricaurte por la Paz.</li>
+                    </ul>
+                    <p>En el marco de esta intervención, dentro de la propuesta se plantea como estrategia de difusión comunitaria la posibilidad de anexar este flayer al recibo de agua (servicio público domiciliario), con el propósito de ampliar el alcance de la información y fortalecer procesos permanentes de educación ambiental en los hogares del casco urbano del municipio de Ricaurte.</p>
+                    <p>La propuesta está orientada a involucrar de manera articulada a los siguientes actores territoriales:</p>
+                    <ul style="margin-left: 2rem;">
+                        <li>✓ La alcaldía municipal de Ricaurte.</li>
+                        <li>✓ La empresa de aseo ECOOPAR.</li>
+                        <li>✓ La Asociación de Mujeres Recicla Ricaurte por la Paz.</li>
+                        <li>✓ La comunidad del casco urbano del municipio de Ricaurte.</li>
+                    </ul>
+                    <p>La participación conjunta de estos actores se considera como un elemento esencial para fortalecer la corresponsabilidad social frente al manejo de residuos sólidos y promover transformaciones sostenibles en el casco urbano del municipio de Ricaurte.</p>
+                </div>
+                
+                <div class="aviso-mejorado-container">
+                    <div class="imagen-aviso-ampliada">
+                        <img src="https://i.postimg.cc/wM8Nj3mH/AVISO.jpg" alt="Aviso informativo - Gestión de residuos sólidos">
+                        <div class="foto-credito">
+                            <i class="fas fa-camera"></i> Imagen generada por Geminini/2026 con el prompt "Crea un plegable tríptico de tres dobles explicando la tematica escrita en el pdf con los integrantes ahí mencionandos, de manera creativa y didáctica, teniendo en cuenta la página donde venimos trabajando, donde se evidencie el logo de la ESAP.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cierre-fase1" style="margin-top: 1.5rem;">
+                    <h3><i class="fas fa-flag-checkered"></i> Cierre de fase 3</h3>
+                    <p>En esta fase se logra estructurar una propuesta de intervención con enfoque institucional y comunitario, orientada a fortalecer el derecho a un ambiente sano en el casco urbano del municipio de Ricaurte. Tanto, el diseño de la capacitación y material pedagógico permite establecer herramientas concretas de sensibilización y educación ambiental, encaminadas a fortalecer el manejo adecuado de residuos sólidos y la participación ciudadana. De igual manera, esta fase permite sentar las bases metodológicas para la ejecución de la intervención en el territorio, dando paso a la fase de implementación.</p>
+                </div>
+            </div>
+            <div class="fase1-columna-derecha">
+                <div class="ensayos-container">
+                    <h3><i class="fas fa-pen-fancy"></i> Ensayos Sobre Derechos Humanos</h3>
+                    <ul class="ensayos-list">
+                        <li><a href="https://drive.google.com/file/d/1DETJzIm59bABXSfkPBqnPaKubNCvmzyE/view?usp=sharing" target="_blank"><i class="fas fa-file-alt"></i> Tania Camila Ordoñez Caratar</a></li>
+                        <li><a href="https://drive.google.com/file/d/1pX81J2eM7eSgDGY1XHjyq0rUBJLNcq1N/view?usp=sharing" target="_blank"><i class="fas fa-file-alt"></i> Kelyn Vanesa Ordoñez Caratar</a></li>
+                        <li><a href="https://drive.google.com/file/d/1KYAyEcTCCtRl7x81Iqf8NleeRDUFSJgF/view?usp=sharing" target="_blank"><i class="fas fa-file-alt"></i> Karol Marlleny Morán Arteaga</a></li>
+                        <li><a href="https://drive.google.com/file/d/1PZGn4cCrV-Zsir2WeoVlly2B1UnUbxgA/view?usp=sharing" target="_blank"><i class="fas fa-file-alt"></i> Marisol Alejandra Cerón Caratar</a></li>
+                        <li><a href="https://drive.google.com/file/d/1UEohmHhXrghQCfd4-26fwgoiFBMCLZ2v/view?usp=sharing" target="_blank"><i class="fas fa-file-alt"></i> Mónica Yamile Bastidas Melo</a></li>
+                        <li><a href="https://drive.google.com/file/d/1_nK-imADvlMWatiWT2LcuTtJR6-6vrmq/view?usp=sharing" target="_blank"><i class="fas fa-file-alt"></i> Mauricio Antonio Luna García</a></li>
+                        <li><a href="https://drive.google.com/file/d/12k1XZrj0FSm26vT-eFRobyq513N9fR2w/view?usp=sharing" target="_blank"><i class="fas fa-file-alt"></i> <strong>Ensayo unificado</strong></a></li>
+                    </ul>
+                </div>
+                
+                <div class="video-card">
+                    <h3><i class="fab fa-google-drive"></i> Nueva Evidencia Fase 3</h3>
+                    <div id="videoF3Nuevo-container">
+                        <div id="videoF3Nuevo-thumbnail" class="video-thumbnail-container" onclick="loadVideo('videoF3Nuevo', '165w5rK6tW8u7JTHvFQ5Ktr15xuCd-OIf')">
+                            <img src="https://i.postimg.cc/qBxhLFw9/recicla-por-la-paz.jpg" alt="Thumbnail Nuevo Video Fase 3 - Recicla por la Paz">
+                            <div class="play-button-overlay">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div id="videoF3Nuevo-frame" class="video-frame-container">
+                            <iframe src="https://drive.google.com/file/d/165w5rK6tW8u7JTHvFQ5Ktr15xuCd-OIf/preview" allow="autoplay" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                    <div class="video-descripcion">
+                        <strong>Fuente:</strong> Equipo de Trabajo del Curso de Profundización Temática III - Derechos Humanos.<br>
+                        <strong>Fecha:</strong> 22 de mayo de 2026.<br>
+                        <strong>Descripción:</strong> Evidencia clave del proceso de intervención en la Fase 3.
+                    </div>
+                </div>
+                
+                <div class="tramites-intervencion-container">
+                    <h3><i class="fas fa-folder-open"></i> Trámites y documentos de Intervención</h3>
+                    <ul class="tramites-list">
+                        <li><a href="https://drive.google.com/file/d/1PCDs0386j3IduiUCisUV6WDFciIg_4fj/view?usp=sharing" target="_blank"><i class="fas fa-file-alt"></i> Oficios y trámites oficiales</a></li>
+                        <li style="list-style: none; margin-top: 0.5rem; margin-bottom: 0.5rem; padding-left: 0;">
+                            <a href="https://drive.google.com/file/d/1XG5hZPrGzjBwfI0pkJeVX983Joh-fdSX/view?usp=sharing" target="_blank" style="background-color: #eef3ea; padding: 8px 12px; border-radius: 12px; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: #1a6e4a; font-weight: 500;">
+                                <i class="fas fa-file-signature"></i> Consentimiento Informado Campaña
+                            </a>
+                        </li>
+                        <li><a href="https://drive.google.com/file/d/1130D9h9PoQ62hNEeMiUSBZo2A3QnWLVg/view?usp=sharing" target="_blank"><i class="fas fa-file-signature"></i> Consentimiento Informado Representantes Legales</a></li>
+                        <li style="list-style: none; margin-top: 0.5rem; margin-bottom: 0.5rem; padding-left: 0;">
+                            <a href="https://drive.google.com/file/d/1y74bLDCxxJLZsldqKAebX37Ukv4zNdJN/view?usp=sharing" target="_blank" style="background-color: #eef3ea; padding: 8px 12px; border-radius: 12px; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: #1a6e4a; font-weight: 500;">
+                                <i class="fas fa-female"></i> Consentimiento Mujeres Recicla
+                            </a>
+                        </li>
+                        <li style="list-style: none; margin-top: 0.3rem; margin-bottom: 0.5rem; padding-left: 0;">
+                            <a href="https://docs.google.com/spreadsheets/d/1YrMCvscflqKPl-bOUjP8yhqU0ZVQlLEp/edit?usp=sharing&ouid=100092110644786361384&rtpof=true&sd=true" target="_blank" style="background-color: #eef3ea; padding: 8px 12px; border-radius: 12px; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: #1a6e4a; font-weight: 500;">
+                                <i class="fas fa-list-ul"></i> Listado de Intervinientes
+                            </a>
+                        </li>
+                        <li style="list-style: none; margin-top: 0.3rem; margin-bottom: 0.5rem; padding-left: 0;">
+                            <a href="https://docs.google.com/document/d/1ipaxcx5J2JG6tR_IciLMTM0Ec-tljbyI/edit?usp=sharing&ouid=100092110644786361384&rtpof=true&sd=true" target="_blank" style="background-color: #eef3ea; padding: 8px 12px; border-radius: 12px; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: #1a6e4a; font-weight: 500;">
+                                <i class="fas fa-calendar-alt"></i> Cronograma de Actividades
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pestaña FASE 4 - IMPLEMENTACIÓN (con cierre de fase añadido y textos justificados) -->
+    <div id="tabFase4" class="content-panel">
+        <div class="fase2-dos-columnas">
+            <div class="fase2-columna-izquierda">
+                <h2><i class="fas fa-tools"></i> Fase 4 Implementación</h2>
+                
+                <div class="imagen-fase4">
+                    <a href="https://postimg.cc/7JY8bSRr" target="_blank" rel="noopener noreferrer">
+                        <img src="https://i.postimg.cc/HnbpZ24n/plegable-1.jpg" alt="Plegable ambiental - Equipo Capacitador ESAP, Ricaurte más limpio" title="Plegable campaña Ricaurte - ESAP">
+                    </a>
+                    <div class="pie-imagen">📸 Imagen generada por Geminini/2026 con el prompt "Crea un flyer explicando la normativa de separación de basuras, con imágenes del municipio de Ricaurte Nariño teniendo en cuenta la página donde venimos trabajando, donde se evidencien los logos de las diferentes entidades con las que se viene trabajando"</div>
+                </div>
+                
+                <div class="imagen-fase4">
+                    <a href="https://postimg.cc/4m25DpbC" target="_blank" rel="noopener noreferrer">
+                        <img src="https://i.postimg.cc/W1THJnd4/plegable-2.jpg" alt="Plegable ambiental 2 - Equipo Capacitador ESAP, Ricaurte más limpio" title="Plegable campaña Ricaurte - ESAP 2">
+                    </a>
+                    <div class="pie-imagen">📸 Imagen generada por Geminini/2026 con el prompt "Crea un flyer explicando la normativa de separación de basuras, con imágenes del municipio de Ricaurte Nariño teniendo en cuenta la página donde venimos trabajando, donde se evidencien los logos de las diferentes entidades con las que se viene trabajando"</div>
+                </div>
+
+                <div class="diagnostico-detallado">
+                    <p>Una vez diseñada la propuesta de intervención, se procede a la fase de implementación, la cual consiste en el desarrollo de una jornada de capacitación comunitaria orientada al fortalecimiento del derecho a un ambiente sano del casco urbano del municipio de Ricaurte, Nariño. Esta etapa permite poner en práctica las estrategias planteadas durante la fase de diseño, mediante un espacio de diálogo, participación y construcción colectiva entre actores institucionales, comunitarios y ambientales vinculados con la problemática de la gestión de residuos sólidos.</p>
+                    <p>La implementación de la intervención se materializa a través de la capacitación denominada "Tendiendo puentes en cooperación territorial por el derecho a un ambiente sano en el casco urbano del municipio de Ricaurte", que se realiza el día 21 de mayo a las 4:00 p.m., con la participación del gerente de la empresa ECOOPAR, la Asociación de Mujeres Recicla Ricaurte por la Paz, delegado de la alcaldía municipal de Ricaurte, miembros de la comunidad del casco urbano y el equipo de estudiantes de la ESAP del curso de profundización en Derechos Humanos.</p>
+                    <p>La jornada es concebida como un espacio de formación y articulación territorial, orientado no solamente a socializar conocimientos relacionados con derechos humanos y gestión ambiental, sino también a promover compromisos reales frente a la problemática identificada en el municipio. En este sentido, la capacitación permite validar en el territorio las necesidades previamente evidenciadas durante el diagnóstico, especialmente aquellas relacionadas con la baja cultura ambiental, la inadecuada separación de residuos sólidos y la necesidad de fortalecer la cooperación entre instituciones y comunidad.</p>
+                    <p>Durante el encuentro se abordaron diferentes temáticas relacionadas con la protección del ambiente y el fortalecimiento de capacidades comunitarias frente al manejo adecuado de residuos sólidos.</p>
+                    <p>Como parte del proceso de implementación, se realiza la entrega de un plegable informativo diseñado previamente por el equipo de trabajo, el cual contiene orientaciones relacionadas con la adecuada clasificación de residuos sólidos, recomendaciones prácticas para el reciclaje y explicaciones sobre el código de colores para la separación de la fuente.</p>
+                    
+                    <h4>Desarrollo de la jornada de capacitación</h4>
+                    <p>Inicialmente, se realiza la presentación del objetivo de la jornada de capacitación, enfatizando en la importancia de fortalecer procesos de cooperación territorial para garantizar el derecho a un ambiente sano y promover acciones colectivas orientadas al cuidado de los espacios públicos, las fuentes hídricas y el bienestar comunitario.</p>
+                    <p>Posteriormente, se desarrolla un espacio de reflexión sobre el derecho a un ambiente sano como un derecho fundamental, destacando su relación con otros derechos esenciales como la salud, el agua potable, la alimentación y la vida digna. Asimismo, se socializa el fundamento normativo de este derecho en el contexto colombiano, especialmente en lo establecido en el Artículo 79 de la Constitución Política de Colombia, resaltando la corresponsabilidad entre estado y ciudadanía en la protección ambiental. De igual manera, se socializa la problemática ambiental identificada en Ricaurte relacionada con la disposición inadecuada de residuos sólidos, haciendo énfasis en las afectaciones ocasionadas por la contaminación de calles, espacios públicos y fuentes hídricas. Se discuten problemáticas visibles dentro del Municipio, tales como la acumulación de residuos en sectores urbanos y la persistencia de prácticas inadecuadas de disposición de basuras.</p>
+                    <p>Otro de los temas centrales estuvo relacionado con la educación ambiental y la cultura del reciclaje desde los hogares, donde se explica la correcta separación en la fuente conforme al código de colores establecido en la Resolución 2184 de 2019. Durante este espacio se orienta a las y los asistentes sobre la clasificación adecuada de residuos aprovechables, orgánicos y no aprovechables, resaltando la importancia de generar hábitos responsables desde el entorno familiar.</p>
+                    <p>Como parte del proceso, se promueve un ejercicio de reconocimiento y dignificación de la labor realizada por la Asociación de Mujeres Recicla Ricaurte por la Paz, destacando el aporte social y ambiental que desarrollan las mujeres recicladoras dentro del Municipio. En este punto se reflexiona sobre la necesidad de fortalecer el respeto ciudadano hacia su labor, facilitar procesos de separación adecuada de residuos y mejorar las condiciones institucionales que permitan potenciar su trabajo.</p>
+                    <p>De igual manera, se enfatiza en la importancia de la cooperación territorial y la participación ciudadana, resaltando que la solución a la problemática ambiental requiere el trabajo conjunto entre la Alcaldía municipal, ECOOPAR, la Asociación de Mujeres Recicla Ricaurte por la Paz y la comunidad ricaurteña. Se destaca que la protección del ambiente no depende exclusivamente de las instituciones, sino también del compromiso cotidiano de los habitantes del casco urbano del Municipio.</p>
+                    <p>Durante este espacio también se socializa una propuesta construida como equipo de estudiantes de la ESAP, orientada a fortalecer la sensibilización ambiental en el municipio. La propuesta consiste en promover la inclusión de material pedagógico (flayer) sobre el reciclaje junto con el recibo publico domiciliario del agua, con el propósito de que cada hogar reciba información clara sobre la correcta separación de residuos sólidos. Adicionalmente, se plantea la posibilidad de incorporar una bolsa destinada a facilitar la clasificación inicial de residuos desde las viviendas, buscando fortalecer hábitos ambientales dentro de la comunidad.</p>
+                    
+                    <h4>Construcción de acuerdos y compromisos territoriales</h4>
+                    <p>Uno de los principales resultados de la implementación fue la generación de un espacio de concertación entre los actores participantes, permitiendo establecer acuerdos orientados al fortalecimiento de prácticas ambientales responsables dentro del casco urbano del municipio de Ricaurte.</p>
+                    <p>Entre los compromisos identificados se encuentra el fortalecimiento de procesos de educación ambiental dirigidos a la ciudadanía, el mejoramiento de la disposición adecuada de residuos sólidos desde los hogares, la promoción de campañas de sensibilización comunitaria y la necesidad de continuar articulando esfuerzos entre instituciones y organizaciones sociales.</p>
+                    <p>Por parte de la comunidad, se manifiesta el compromiso de contribuir con prácticas responsables relacionadas con la separación de residuos y cuidado de espacios públicos. La empresa ECOOPAR expresa la necesidad de continuar fortaleciendo procesos pedagógicos relacionados con el servicio de aseo y la correcta disposición de residuos. La Asociación de Mujeres Recicla Ricaurte por la Paz reitera su disposición para continuar participando en procesos de sensibilización ambiental y reciclaje comunitario, mientras que la administración municipal reconoce la importancia de fortalecer estrategias de educación y participación ambiental.</p>
+                    <p>A su vez, como equipo de trabajo se asume el compromiso de continuar promoviendo prácticas relacionadas con la adecuada gestión de residuos sólidos desde nuestros propios entornos familiares y comunitarios, reconociendo que la transformación ambiental también inicia desde las acciones cotidianas.</p>
+                    <p>La realización de esta jornada permite validar en el territorio que la problemática ambiental identificada durante las fases anteriores responde a una situación real y percibida por los diferentes actores del municipio. De esta manera, se confirma la necesidad de fortalecer procesos permanentes de educación ambiental, mejorar la articulación institucional y consolidar espacios participativos que permitan avanzar hacia una cultura ambiental responsable.</p>
+                    <p>En este sentido, la implementación de la capacitación evidencia que existen oportunidades reales de cooperación territorial para avanzar en la protección del derecho a un ambiente sano en el casco urbano del municipio de Ricaurte, siempre que exista compromiso institucional y la participación activa de la comunidad.</p>
+                    
+                    <div class="cita-bibliografica" style="margin-top: 1.5rem;">
+                        <i class="fas fa-camera"></i> Las siguientes evidencias audiovisuales dan cuenta del desarrollo de las actividades programadas en el cronograma de implementación.
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <h3><i class="fab fa-google-drive"></i> Nueva Evidencia Fase 4</h3>
+                    <div id="videoF4Nuevo-container">
+                        <div id="videoF4Nuevo-thumbnail" class="video-thumbnail-container" onclick="loadVideo('videoF4Nuevo', '1tltK9v-xJ206XvpD-qbTnV6jVkcfWbdj')">
+                            <img src="https://i.postimg.cc/pXgmXtLr/mujres-recilcadoras-logo-n.jpg" alt="Thumbnail Nueva Evidencia Fase 4 - Mujeres Recicladoras">
+                            <div class="play-button-overlay">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div id="videoF4Nuevo-frame" class="video-frame-container">
+                            <iframe src="https://drive.google.com/file/d/1tltK9v-xJ206XvpD-qbTnV6jVkcfWbdj/preview" allow="autoplay" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                    <div class="video-descripcion">
+                        <strong>Fuente:</strong> Equipo de Trabajo del Curso de Profundización Temática III - Derechos Humanos.<br>
+                        <strong>Fecha:</strong> 22 de mayo de 2026.<br>
+                        <strong>Descripción:</strong> Evidencia del proceso de implementación en campo.
+                    </div>
+                </div>
+
+                <!-- CIERRE DE FASE 4 -->
+                <div class="cierre-fase4">
+                    <h3><i class="fas fa-flag-checkered"></i> Cierre de fase 4</h3>
+                    <p>A partir del proceso desarrollado, la fase de implementación permite fortalecer espacios de diálogo, participación y articulación entre comunidad e instituciones frente a la protección del derecho a un ambiente sano en el municipio de Ricaurte. De esta manera, se da paso a la fase de comunicación, orientada a socializar el proyecto mediante el podcast, la página web y el informe final del proyecto.</p>
+                </div>
+            </div>
+            
+            <div class="fase2-columna-derecha">
+                <div class="video-card">
+                    <h3><i class="fab fa-google-drive"></i> Evidencia Implementación 1</h3>
+                    <div id="videoF4-1-container">
+                        <div id="videoF4-1-thumbnail" class="video-thumbnail-container" onclick="loadVideo('videoF4-1', '1tefDMnwjIXrEJ2r7i5uWweU7aWNP3HNF')">
+                            <img src="https://drive.google.com/thumbnail?id=1tefDMnwjIXrEJ2r7i5uWweU7aWNP3HNF&sz=w400" alt="Thumbnail Video Implementación 1" onerror="this.src='https://i.postimg.cc/GpLw6rCf/foto-entrevista-mejorada.png'">
+                            <div class="play-button-overlay">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div id="videoF4-1-frame" class="video-frame-container">
+                            <iframe src="https://drive.google.com/file/d/1tefDMnwjIXrEJ2r7i5uWweU7aWNP3HNF/preview" allow="autoplay" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                    <div class="video-descripcion">
+                        <strong>Fuente:</strong> Equipo de Trabajo del Curso de Profundización Temática III - Derechos Humanos.<br>
+                        <strong>Fecha:</strong> Mayo 2026.<br>
+                        <strong>Descripción:</strong> Registro de actividad de implementación del proyecto en el casco urbano del Municipio de Ricaurte.
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <h3><i class="fab fa-google-drive"></i> Evidencia Implementación 2</h3>
+                    <div id="videoF4-2-container">
+                        <div id="videoF4-2-thumbnail" class="video-thumbnail-container" onclick="loadVideo('videoF4-2', '1SQdKYPg7Zlg4LYCrQM-Q7d9mFE-LF7nB')">
+                            <img src="https://drive.google.com/thumbnail?id=1SQdKYPg7Zlg4LYCrQM-Q7d9mFE-LF7nB&sz=w400" alt="Thumbnail Video Implementación 2" onerror="this.src='https://i.postimg.cc/GpLw6rCf/foto-entrevista-mejorada.png'">
+                            <div class="play-button-overlay">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div id="videoF4-2-frame" class="video-frame-container">
+                            <iframe src="https://drive.google.com/file/d/1SQdKYPg7Zlg4LYCrQM-Q7d9mFE-LF7nB/preview" allow="autoplay" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                    <div class="video-descripcion">
+                        <strong>Fuente:</strong> Equipo de Trabajo del Curso de Profundización Temática III - Derechos Humanos.<br>
+                        <strong>Fecha:</strong> Mayo 2026.<br>
+                        <strong>Descripción:</strong> Registro de actividad de implementación del proyecto en el casco urbano del Municipio de Ricaurte.
+                    </div>
+                </div>
+                <!-- Resto de videos de implementación (3-6) -->
+                <div class="video-card">
+                    <h3><i class="fab fa-google-drive"></i> Evidencia Implementación 3</h3>
+                    <div id="videoF4-3-container">
+                        <div id="videoF4-3-thumbnail" class="video-thumbnail-container" onclick="loadVideo('videoF4-3', '1x-UW0p3c1rl0ugHLdWX_DrPswVIav3Eu')">
+                            <img src="https://drive.google.com/thumbnail?id=1x-UW0p3c1rl0ugHLdWX_DrPswVIav3Eu&sz=w400" alt="Thumbnail Video Implementación 3" onerror="this.src='https://i.postimg.cc/GpLw6rCf/foto-entrevista-mejorada.png'">
+                            <div class="play-button-overlay">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div id="videoF4-3-frame" class="video-frame-container">
+                            <iframe src="https://drive.google.com/file/d/1x-UW0p3c1rl0ugHLdWX_DrPswVIav3Eu/preview" allow="autoplay" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                    <!-- Texto añadido para Evidencia Implementación 3 -->
+                    <div class="video-descripcion">
+                        <strong>Fuente:</strong> Equipo de Trabajo del Curso de Profundización Temática III - Derechos Humanos.<br>
+                        <strong>Fecha:</strong> Mayo 2026.<br>
+                        <strong>Descripción:</strong> Registro de actividad de implementación del proyecto en el casco urbano del Municipio de Ricaurte.
+                    </div>
+                </div>
+                <div class="video-card">
+                    <h3><i class="fab fa-google-drive"></i> Evidencia Implementación 4</h3>
+                    <div id="videoF4-4-container">
+                        <div id="videoF4-4-thumbnail" class="video-thumbnail-container" onclick="loadVideo('videoF4-4', '1t0BGRb64KSz4GG8JAoqFHY1fhJB-bJAa')">
+                            <img src="https://drive.google.com/thumbnail?id=1t0BGRb64KSz4GG8JAoqFHY1fhJB-bJAa&sz=w400" alt="Thumbnail Video Implementación 4" onerror="this.src='https://i.postimg.cc/GpLw6rCf/foto-entrevista-mejorada.png'">
+                            <div class="play-button-overlay">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div id="videoF4-4-frame" class="video-frame-container">
+                            <iframe src="https://drive.google.com/file/d/1t0BGRb64KSz4GG8JAoqFHY1fhJB-bJAa/preview" allow="autoplay" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                    <!-- Texto añadido para Evidencia Implementación 4 -->
+                    <div class="video-descripcion">
+                        <strong>Fuente:</strong> Equipo de Trabajo del Curso de Profundización Temática III - Derechos Humanos.<br>
+                        <strong>Fecha:</strong> Mayo 2026.<br>
+                        <strong>Descripción:</strong> Registro de actividad de implementación del proyecto en el casco urbano del Municipio de Ricaurte.
+                    </div>
+                </div>
+                <div class="video-card">
+                    <h3><i class="fab fa-google-drive"></i> Evidencia Implementación 5</h3>
+                    <div id="videoF4-5-container">
+                        <div id="videoF4-5-thumbnail" class="video-thumbnail-container" onclick="loadVideo('videoF4-5', '1WYwXhco_3pB6XYsJBUe8ZpkJcIloypMf')">
+                            <img src="https://drive.google.com/thumbnail?id=1WYwXhco_3pB6XYsJBUe8ZpkJcIloypMf&sz=w400" alt="Thumbnail Video Implementación 5" onerror="this.src='https://i.postimg.cc/GpLw6rCf/foto-entrevista-mejorada.png'">
+                            <div class="play-button-overlay">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div id="videoF4-5-frame" class="video-frame-container">
+                            <iframe src="https://drive.google.com/file/d/1WYwXhco_3pB6XYsJBUe8ZpkJcIloypMf/preview" allow="autoplay" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                    <!-- Texto añadido para Evidencia Implementación 5 -->
+                    <div class="video-descripcion">
+                        <strong>Fuente:</strong> Equipo de Trabajo del Curso de Profundización Temática III - Derechos Humanos.<br>
+                        <strong>Fecha:</strong> Mayo 2026.<br>
+                        <strong>Descripción:</strong> Registro de actividad de implementación del proyecto en el casco urbano del Municipio de Ricaurte.
+                    </div>
+                </div>
+                <div class="video-card">
+                    <h3><i class="fab fa-google-drive"></i> Evidencia Implementación 6</h3>
+                    <div id="videoF4-6-container">
+                        <div id="videoF4-6-thumbnail" class="video-thumbnail-container" onclick="loadVideo('videoF4-6', '1AgB2sLQevSBHXuhdY8LU4Zjdioy8y7nL')">
+                            <img src="https://drive.google.com/thumbnail?id=1AgB2sLQevSBHXuhdY8LU4Zjdioy8y7nL&sz=w400" alt="Thumbnail Video Implementación 6" onerror="this.src='https://i.postimg.cc/GpLw6rCf/foto-entrevista-mejorada.png'">
+                            <div class="play-button-overlay">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div id="videoF4-6-frame" class="video-frame-container">
+                            <iframe src="https://drive.google.com/file/d/1AgB2sLQevSBHXuhdY8LU4Zjdioy8y7nL/preview" allow="autoplay" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                    <!-- Texto añadido para Evidencia Implementación 6 -->
+                    <div class="video-descripcion">
+                        <strong>Fuente:</strong> Equipo de Trabajo del Curso de Profundización Temática III - Derechos Humanos.<br>
+                        <strong>Fecha:</strong> Mayo 2026.<br>
+                        <strong>Descripción:</strong> Registro de actividad de implementación del proyecto en el casco urbano del Municipio de Ricaurte.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pestaña FASE 5 - COMUNICACIÓN (con el texto actualizado según solicitud) -->
+    <div id="tabFase5" class="content-panel">
+        <div class="fase2-dos-columnas">
+            <div class="fase2-columna-izquierda">
+                <h2><i class="fas fa-bullhorn"></i> Fase 5 Comunicación</h2>
+                
+                <div class="fase5-texto">
+                    <p>La presente fase tiene como propósito socializar, documentar y visibilizar el proceso de intervención desarrollado en el casco urbano del municipio de Ricaurte, Nariño, alrededor de la protección del derecho a un ambiente sano y la adecuada gestión de residuos sólidos. Esta etapa permite fortalecer la divulgación de los resultados obtenidos durante las fases anteriores, promoviendo el acceso a la información, la apropiación comunitaria y el reconocimiento de los actores participantes.</p>
+                    <p>En este sentido, se implementan diferentes mecanismos de comunicación orientados a facilitar la difusión del proyecto, entre ellos la elaboración de un podcast, la construcción de una página web y la consolidación del informe final del proceso, como herramientas de sistematización y socialización de la experiencia.</p>
+                    <p>Como estrategia de comunicación social, se elabora un podcast orientado a divulgar la problemática identificada en el casco urbano del municipio de Ricaurte relacionada con el manejo inadecuado de residuos sólidos y su impacto sobre el derecho a un ambiente sano.</p>
+                    <p>A través de este recurso se socializan aspectos relevantes del proceso de intervención, incluyendo el contexto territorial, las problemáticas ambientales identificadas, la importancia de la educación ambiental y la necesidad de fortalecer la cooperación entre instituciones; organizaciones comunitarias y ciudadanía. Así mismo, el podcast permite compartir reflexiones sobre el papel de la comunidad en la protección del ambiente y la corresponsabilidad frente al manejo adecuado de residuos sólidos. Este medio de comunicación es concebido como una herramienta accesible y pedagógica, orientada a fortalecer procesos de sensibilización ciudadana y ampliar el alcance del proyecto más allá de los espacios presenciales de capacitación.</p>
+                    <p>Como parte del proceso de comunicación y seguimiento, se diseña una página web relacionada con el proyecto "Educación ambiental y gestión adecuada de residuos sólidos como estrategia para la protección del derecho a un ambiente sano en el casco urbano del Municipio de Ricaurte", con el propósito de centralizar y socializar la información desarrollada durante todas las fases del trabajo. La página web se constituye como un espacio digital para la consulta del proceso, incorporando información sobre la problemática identificada, el diagnóstico territorial, el diseño de intervención, la capacitación realizada y las evidencias de implementación en territorio. De igual manera, en este espacio se anexan materiales pedagógicos utilizados durante el proceso, como el plegable informativo sobre separación adecuada de residuos sólidos, registros fotográficos, lista de asistencia y evidencias audiovisuales correspondientes a la jornada de capacitación realizada con la comunidad y actores institucionales. Esta herramienta permite fortalecer la transparencia, la organización de la información y la apropiación social del conocimiento construido durante el proyecto.</p>
+                    <p>Finalmente, se diseña el presente informe final como instrumento de sistematización académica del proceso de intervención desarrollado. Este documento reúne las diferentes fases del proyecto, incluyendo la identificación de la problemática, el diagnóstico territorial, el diseño de la intervención, la implementación de la capacitación y los resultados obtenidos mediante el trabajo articulado entre la Asociación de Mujeres Recicla Ricaurte por la Paz, ECOOPAR, la Alcaldía de Ricaurte y la comunidad del casco urbano. De esta manera, el informe constituye un insumo fundamental para documentar las experiencias desarrolladas, registrar aprendizajes y evidenciar el cumplimiento del objetivo propuesto, permitiendo dejar una base de referencia para futuras iniciativas orientadas a fortalecer la gestión ambiental y la garantía del derecho a un ambiente sano en el municipio de Ricaurte.</p>
+                    <p>Por esta razón, esta fase de comunicación permite consolidar mecanismos de divulgación y socialización del proyecto, favoreciendo la participación, el acceso a la información y el reconocimiento del trabajo desarrollado junto a la comunidad y las instituciones participantes. A través del podcast, la página web y el informe final, se logra fortalecer la visibilización de la problemática ambiental y de las acciones adelantadas para promover una mayor conciencia colectiva frente al cuidado del ambiente en el municipio de Ricaurte.</p>
+                </div>
+            </div>
+            
+            <div class="fase2-columna-derecha">
+                <div class="video-card">
+                    <h3><i class="fab fa-google-drive"></i> Grabación Capacitación en Derechos Humanos</h3>
+                    <div id="videoF5Nuevo-container">
+                        <div id="videoF5Nuevo-thumbnail" class="video-thumbnail-container" onclick="loadVideo('videoF5Nuevo', '1yHuqP9M7ebRMd48TkHKXWAUL2RSz9hZr')">
+                            <img src="https://i.postimg.cc/GtXSJQ9N/capacitacion-karol.jpg" alt="Thumbnail Grabación Capacitación - Derechos Humanos">
+                            <div class="play-button-overlay">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div id="videoF5Nuevo-frame" class="video-frame-container">
+                            <iframe src="https://drive.google.com/file/d/1yHuqP9M7ebRMd48TkHKXWAUL2RSz9hZr/preview" allow="autoplay" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                    <div class="video-descripcion">
+                        <strong>Fuente:</strong> Equipo de Trabajo del Curso de Profundización Temática III - Derechos Humanos.<br>
+                        <strong>Fecha:</strong> 22 de mayo de 2026.<br>
+                        <strong>Descripción:</strong> Grabación de la capacitación sobre Derechos Humanos y gestión de residuos sólidos.
+                    </div>
+                </div>
+
+                <div class="video-card" style="margin-top: 1.5rem;">
+                    <h3><i class="fas fa-handshake"></i> Mesa de compromisos interinstitucionales</h3>
+                    <div style="background-color: #eef3ea; border-radius: 20px; padding: 1rem; text-align: center;">
+                        <div class="justificado" style="font-size: 0.9rem; margin-bottom: 0.8rem;">
+                            <i class="fas fa-file-pdf"></i> Documento oficial que consolida los acuerdos, compromisos y alianzas entre la Alcaldía Municipal de Ricaurte, ECOOPAR, la Asociación de Mujeres Recicla Ricaurte por la Paz y la ESAP, como resultado del proceso de articulación interinstitucional.
+                        </div>
+                        <a href="https://drive.google.com/file/d/127ln6jvSvoPcp2kV4jJ-Y2Rlc2rxLVOj/view?usp=sharing" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 10px; background-color: #2c6e4f; color: white; padding: 10px 20px; border-radius: 40px; text-decoration: none; font-weight: 600; transition: background 0.2s;">
+                            <i class="fas fa-file-alt"></i> Ver Mesa de Compromisos Interinstitucionales
+                        </a>
+                        <div class="foto-credito" style="margin-top: 0.8rem; text-align: center;">
+                            Fuente: Equipo de Trabajo del Curso de Profundización Temática III - Derechos Humanos. Fecha: Mayo 2026
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BLOQUE DE MATERIAL DE APOYO ACTUALIZADO SEGÚN SOLICITUD -->
+                <div class="video-card" style="margin-top: 1.5rem;">
+                    <h3><i class="fas fa-link"></i> Material de Apoyo - Capacitación</h3>
+                    <div style="background-color: #eef3ea; border-radius: 20px; padding: 1rem; text-align: center;">
+                        <p style="font-size: 0.9rem; margin-bottom: 0.8rem;">
+                            <i class="fas fa-chalkboard-user"></i> Material de apoyo: Acceda al diseño completo de la capacitación "Tendiendo puentes en cooperación territorial por el derecho a un ambiente sano en el casco urbano del municipio de Ricaurte" a través del siguiente enlace:
+                        </p>
+                        <a href="https://www.canva.com/design/DAHJZuQzeNk/G3o9UQlUVFFCr_ns9qYOdA/edit" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 10px; background-color: #f4b942; color: #1e2f2b; padding: 10px 20px; border-radius: 40px; text-decoration: none; font-weight: 600; transition: background 0.2s;">
+                            <i class="fas fa-chalkboard"></i> Ver presentación en Canva
+                        </a>
+                        <div class="foto-credito" style="margin-top: 0.8rem; text-align: center;">
+                            Material diseñado por el Equipo de Trabajo del Curso de Profundización Temática III - Derechos Humanos. Fecha: Mayo 2026
+                        </div>
+                    </div>
+                </div>
+                <!-- FIN DEL BLOQUE ACTUALIZADO -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Pestaña NORMATIVIDAD -->
+    <div id="tab3" class="content-panel">
+        <h2><i class="fas fa-gavel"></i> Normatividad ambiental y derechos humanos</h2>
+        <div class="info-box"><i class="fas fa-balance-scale"></i> <strong>Marco de derechos humanos y derecho a un ambiente sano</strong><br>La problemática identificada en el Municipio de Ricaurte, relacionada con la inadecuada gestión de residuos sólidos y la contaminación de fuentes hídricas, constituye una vulneración directa del derecho colectivo a un ambiente sano, así como de otros derechos conexos como la salud, el agua y la vida digna.</div>
+        <h3><i class="fas fa-globe-americas"></i> Objetivos de Desarrollo Sostenible (ODS)</h3>
+        <p>La problemática se relaciona directamente con la Agenda 2030 de la Organización de las Naciones Unidas, especialmente con:</p>
+        <div class="ods-container"><div class="ods-item"><i class="fas fa-heartbeat"></i> ODS 3. Salud y bienestar</div><div class="ods-item"><i class="fas fa-tint"></i> ODS 6. Agua limpia y saneamiento</div><div class="ods-item"><i class="fas fa-city"></i> ODS 11. Ciudades y comunidades sostenibles</div><div class="ods-item"><i class="fas fa-recycle"></i> ODS 12. Producción y consumo responsables</div><div class="ods-item"><i class="fas fa-tree"></i> ODS 13. Acción por el clima</div></div>
+        <div class="marco-card"><h4><i class="fas fa-globe"></i> Marco internacional de Derechos Humanos</h4><p>El derecho a un ambiente sano ha sido progresivamente reconocido a nivel internacional:</p><ul><li><strong>Declaración de Estocolmo (1972):</strong> reconoce el derecho del ser humano a condiciones de vida adecuadas en ambiente de calidad.</li><li><strong>Declaración de Río (1992):</strong> introduce el concepto de desarrollo sostenible y el principio de participación ciudadana.</li><li><strong>Acuerdo de Escazú (2018):</strong> garantiza el acceso a la información, participación y justicia en asuntos ambientales en América Latina.</li><li><strong>Resolución 48/13 del Consejo de Derechos Humanos de la ONU (2021):</strong> reconoce formalmente el derecho a un ambiente limpio, saludable y sostenible como un derecho humano universal.</li></ul><p>Este marco internacional refuerza la obligación del Estado colombiano de proteger el ambiente como condición para el ejercicio de otros derechos.</p></div>
+        <div class="marco-card"><h4><i class="fas fa-gavel"></i> Marco Constitucional (Colombia)</h4><ul><li><strong>Artículo 79:</strong> todas las personas tienen derecho a gozar de un ambiente sano. Es deber del Estado proteger la diversidad e integridad del ambiente.</li><li><strong>Artículo 80:</strong> el Estado debe planificar el manejo de los recursos naturales para garantizar su desarrollo sostenible.</li><li><strong>Artículo 95 (numeral 8):</strong> deber de proteger los recursos culturales y naturales del país.</li></ul><p>Este marco constitucional posiciona el ambiente sano no solo como un derecho, sino como un eje estructural del Estado social de derecho.</p></div>
+        <div class="marco-card"><h4><i class="fas fa-file-alt"></i> Marco Legal y Normativo Nacional</h4><ul><li><strong>Ley 99 de 1993:</strong> crea el Ministerio de Ambiente y el SINA.</li><li><strong>Ley 142 de 1994:</strong> regula los servicios públicos domiciliarios, incluyendo el servicio de aseo.</li><li><strong>Ley 1259 de 2008:</strong> comparendo ambiental.</li><li><strong>Ley 1801 de 2016:</strong> Código Nacional de Policía.</li><li><strong>Decreto 2981 de 2013:</strong> reglamenta el servicio público de aseo.</li><li><strong>Decreto 1076 de 2015:</strong> Decreto único reglamentario del sector ambiente.</li><li><strong>Resolución 2184 de 2019:</strong> código de colores para separación de residuos.</li></ul><p>Este marco normativo evidencia que el problema identificado no solo es social, sino también una falla en la implementación de la política pública ambiental.</p></div>
+        <div class="info-box"><i class="fas fa-hand-fist"></i> <strong>Desde un enfoque de Derechos Humanos, la problemática identificada evidencia:</strong><br>✓ Débil garantía del derecho a un ambiente sano.<br>✓ Afectación a poblaciones vulnerables (recicladoras).<br>✓ Falta de educación ambiental como derecho colectivo.<br>✓ Insuficiente articulación institucional.<br><br>En este sentido, la intervención propuesta no solo busca resolver un problema ambiental, sino garantizar derechos, fortalecer capacidades y promover participación ciudadana, elementos esenciales en un enfoque territorial de derechos humanos.</div>
+    </div>
+</div>
+
+<footer>
+    <div class="footer-main-text">Curso de Profundización Temática III (Derechos Humanos)</div>
+    <div class="footer-credits"><p><strong>Docente:</strong> Sebastián Mauricio Pantoja López</p><p><strong>Equipo de Trabajo</strong></p><p>Karol Marlleny Moran Arteaga | Tania Camila Ordoñez Caratar | Marisol Alejandra Cerón Caratar<br>Mauricio Antonio Luna García | Mónica Yamile Bastidas Melo | Kelyn Vanessa Ordoñez Caratar</p></div>
+</footer>
+
+<script>
+    function loadVideo(videoId, fileId) {
+        const thumbnailDiv = document.getElementById(videoId + '-thumbnail');
+        const frameDiv = document.getElementById(videoId + '-frame');
+        
+        if (thumbnailDiv && frameDiv) {
+            thumbnailDiv.classList.add('hide');
+            frameDiv.classList.add('active');
+            
+            const iframe = frameDiv.querySelector('iframe');
+            if (iframe && !iframe.src.includes('autoplay')) {
+                iframe.src = "https://drive.google.com/file/d/" + fileId + "/preview?autoplay=1";
+            }
+        }
+    }
+
+    const tabs = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.content-panel');
+    tabs.forEach(btn=>{ btn.addEventListener('click',function(){ const id=this.dataset.tab; tabs.forEach(b=>b.classList.remove('active')); panels.forEach(p=>p.classList.remove('active')); this.classList.add('active'); document.getElementById(id).classList.add('active'); }); });
+</script>
+</body>
+</html>
